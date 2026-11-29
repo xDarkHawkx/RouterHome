@@ -6,6 +6,19 @@ installer again and choose 1. Your settings (Discord webhook, weather ZIP, NAS b
 etc.) are kept either way.
 
 
+VERSION 2.9.2  (2026-11-29)
+-------------------------
+  - Sign-in alerts name the device ("Admin page sign-in from DESKTOP-PC (192.168.8.120)"), and
+    Settings > Alerts > Trusted for sign-ins lets you pick devices, like your own computer or
+    an app that keeps the router open, whose sign-ins don't send an alert. Failed sign-ins
+    always alert.
+  - "Fully protected" shield next to the search bar: shown only when all 8 major protections
+    are on and nothing is wrong right now (dangerous addresses and risky countries blocked,
+    Router watch, security checks passed, every VPN tunnel connected, AdGuard on, devices
+    can't skip AdGuard, no device tried a dangerous address). Hover for the list; click for
+    the Security card. If any is missing, it simply isn't shown.
+
+
 VERSION 2.9.1  (2026-11-29)
 -------------------------
   - Status chips at the top show what Protection blocks, when it's on: "Blocking 18.5M

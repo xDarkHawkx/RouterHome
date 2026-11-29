@@ -29,6 +29,10 @@ var CSS = [
 "#machome .mh-menubar svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}",
 "#machome .mh-mbi{display:flex;align-items:center;gap:5px;font-size:12px;font-variant-numeric:tabular-nums}",
 /* page search (under the menu bar) */
+"#machome .mh-shield{position:absolute;right:100%;margin-right:-10px;top:-2px;height:40px;box-sizing:border-box;display:flex;align-items:center;gap:9px;padding:0 15px 0 4px;border-radius:999px;background:var(--mh-glass);border:.5px solid var(--mh-glass-b);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 2px 12px rgba(52,199,89,.18);cursor:pointer;white-space:nowrap;transition:transform .15s}#machome .mh-shield:hover{transform:translateY(-1px)}#machome .mh-shield[hidden]{display:none}",
+"#machome .mh-shield .ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#34c759,#1e9e4a);box-shadow:0 0 0 3px rgba(52,199,89,.18)}#machome .mh-shield .ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#machome .mh-shield b{display:block;font-size:13px;line-height:1.2;color:var(--mh-text)}#machome .mh-shield small{display:block;font-size:11px;line-height:1.2;color:var(--mh-text2)}",
+"@container mh (max-width:960px){#machome .mh-shield{padding:0 4px;margin-right:-14px}#machome .mh-shield>span:not(.ic){display:none}}",
+"@container mh (max-width:700px){#machome .mh-shield{display:none!important}}",
 "#machome .mh-srch{position:relative;max-width:620px;margin:14px auto 0;padding:0 28px;z-index:6}#machome .mh-srch>svg{position:absolute;z-index:1;left:40px;top:10px;width:16px;height:16px;fill:none;stroke:var(--mh-text2);stroke-width:2;stroke-linecap:round;pointer-events:none}",
 "#machome .mh-sq{width:100%;box-sizing:border-box;height:36px;padding:0 12px 0 36px;border-radius:12px;border:.5px solid var(--mh-glass-b);background:var(--mh-glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 2px 10px rgba(0,0,0,.06);font:inherit;font-size:14px;color:var(--mh-text);outline:none}",
 "#machome .mh-sq::placeholder{color:var(--mh-text3)}#machome .mh-sq:focus{border-color:var(--mh-blue);box-shadow:0 0 0 3px rgba(0,122,255,.22)}",
@@ -1052,7 +1056,7 @@ var DOCK = [
   ['lanip','Network','net','indigo'],'|',['overview','System','gear','gray'],['upgrade','Upgrade','up','pink'],['@dnshub','DNS','dnsq','red']
 ];
 
-var MH_VERSION = '2.9.1', MH_BUILD = '2026-11-29';
+var MH_VERSION = '2.9.2', MH_BUILD = '2026-11-29';
 /* shown once per browser after an update (whatsNew): what changed in this version, in plain words */
 var WHATS_NEW = [
   'Protection (Settings → Protection): block known-bad addresses and whole countries, hold new devices until you approve them, and a daily summary. The Security card shows what was blocked, both directions, with a top 5.',
@@ -1060,7 +1064,9 @@ var WHATS_NEW = [
   'Router watch (Security card): alerts if SSH keys, the admin password, scheduled jobs, services or open ports change, on repeated wrong passwords, on ports opened through UPnP, and when a device skips AdGuard (with an optional fix).',
   'Blocking countries “Both ways” now shows what it would cut before saving, and checks DNS and the VPN afterwards. The weekly report has a Security section.',
   'A new default card layout (your own layout is kept if you changed it; Settings → Layout → Reset picks up the new one).',
-  'Status chips at the top show what Protection blocks (dangerous addresses, countries) and use two rows instead of shrinking.'
+  'Status chips at the top show what Protection blocks (dangerous addresses, countries) and use two rows instead of shrinking.',
+  'Sign-in alerts say which device signed in, and Settings → Alerts → Trusted for sign-ins stops alerts from your own devices.',
+  'A green “Fully protected” shield appears next to the search bar when every major protection is on (hover it for the list).'
 ];
 /* 2.7.1: a beta build has a pre-release version like 2.8.0-beta.1 (Control Center → Router Home updates → Beta) */
 var MH_BETA = /\d-?[a-z]/i.test(MH_VERSION);
@@ -1097,7 +1103,8 @@ var ABOUT = [
   ['Recent events: clear by type', 'The type chips at the top of Recent events show or clear only those types (e.g. just VPN events). “Keep events for” sets how long events are kept (1 to 30 days).'],
   ['Forget removed VPNs', 'VPNs you remove from GL drop out of the speed history, 7-day reliability and last speed results by themselves after 24 hours (or right away with “Forget removed VPNs” in Speed History or under “Past servers this week”). By default the history of older servers from a provider you still use is kept. The × next to a Speed History line or a past server removes just that one.'],
   ['Resolved', 'A green card briefly appears when a problem clears by itself.'],
-  ['Greeting + status chips', 'A one-line summary (“Everything is running smoothly” or “Heads up: …”) and chips for Internet, VPN, AdGuard, clients, temperature, Security, Tailscale and new devices. Click a chip to open its page. The chips always stay on one line: on narrower windows they shrink a little, then switch to short labels (“VPN 3/3”, “Secure”, “Backups OK”). Hover a chip for its full text.'],
+  ['Greeting + status chips', 'A one-line summary (“Everything is running smoothly” or “Heads up: …”) and chips for Internet, VPN, AdGuard, clients, temperature, Security, Tailscale and new devices. Click a chip to open its page. When they don’t fit on one line they use two rows, then short labels (“VPN 3/3”, “Secure”, “Backups OK”). Hover a chip for its full text. With Protection on, chips also show how many dangerous addresses and countries are blocked.'],
+  ['Fully protected shield', 'A green “Fully protected” badge left of the search bar, shown ONLY when all 8 major protections are on and nothing is wrong right now: dangerous addresses blocked (list up to date), risky countries blocked, Router watch on with no unexplained changes, security checks passed with no known vulnerabilities, VPN on with every tunnel connected, AdGuard blocking on, devices can’t skip AdGuard (Send DNS back to AdGuard), and no device tried a dangerous address. If any is missing it simply isn’t shown. Hover for the list, click for the Security card. Main routers only; on narrower windows just the shield icon shows.'],
   ['Backups chip', 'When NAS backup is set up: “Backups healthy” (green) means the newest backup is under 8 days old AND passed its restore check. Orange: overdue, not verified yet or paused. Red: the last backup failed or the copy on the NAS is damaged. Click it for the NAS backup settings, the restore-check result and “Verify now”.'],
   ['Tailscale chip', 'On routers with Tailscale: grey = off, orange = connecting, green = on. Click it for GL’s Tailscale page. (GL doesn’t allow Tailscale in access-point mode.)'],
   ['Weather widget', 'Current weather, today’s high/low and a 3-day forecast for your ZIP (Open-Meteo, no account). Set the ZIP in Control Center > Settings > Weather.'],
@@ -1220,7 +1227,7 @@ function skeleton(){
   return '<div class="mh-wall">' +
     '<div class="mh-menubar"><div class="l">' + svg('router') + '<b data-k="host">Router</b><span data-route="internet">Internet</span><span data-route="clients">Clients</span><span data-route="vpndashboard">VPN</span><span data-route="overview">System</span><span data-act="about" title="What every part of this page does">About</span></div>' +
     '<div class="r"><span class="mh-mbi" data-k="mb-sys" data-act="sys" title="Click to see any alerts"></span><span class="mh-mbi" data-k="mb-vpn"></span><span class="mh-mbi" data-k="mb-wan"></span><button class="mh-ccb mh-pvb" data-act="phone" title="Phone view (compact page for small screens)" aria-label="Phone view">📱</button><button class="mh-ccb" data-act="priv" data-k="privb" title="Privacy mode" aria-label="Privacy mode">' + svg('eye') + '</button><button class="mh-ccb" data-act="cc" title="Control Center" aria-label="Control Center">' + svg('cc') + '</button><span class="mh-mbi" data-k="clock"></span></div></div>' +
-    '<div class="mh-srch">' + svg('search') + '<input class="mh-sq" type="search" placeholder="Search this page (e.g. tunnel, temperature, a device name)   /" autocomplete="off" spellcheck="false" aria-label="Search this page"><div class="mh-sres" role="listbox" hidden></div></div>' +
+    '<div class="mh-srch"><div class="mh-shield" data-k="shield" data-act="gosec" role="button" tabindex="0" hidden></div>' + svg('search') + '<input class="mh-sq" type="search" placeholder="Search this page (e.g. tunnel, temperature, a device name)   /" autocomplete="off" spellcheck="false" aria-label="Search this page"><div class="mh-sres" role="listbox" hidden></div></div>' +
     '<div class="mh-cc" data-k="cc" hidden></div>' +
     '<div data-k="wxz"></div>' +
     '<div data-k="wx"></div>' +
@@ -1863,6 +1870,32 @@ return {
         if ((x = /^Blocking (\S+) dangerous addresses$/.exec(t))) return x[1] + ' bad IPs';
         if ((x = /^(\d+) countr(y|ies) blocked/.exec(t))) return x[1] + ' countr' + x[2];
         return t; };
+      /* 2.9.2 (owner): "Fully protected" shield left of the search bar. Shows ONLY when every major protection is on and
+         nothing is wrong right now; anyone missing one simply doesn't see it (hover = the list). Main routers only. */
+      var shEl = this.q('shield');
+      if (shEl){
+        var adgAny = adgOn || !!(m.nasAdg && m.nasAdg.configured && m.nasAdg.ok && m.nasAdg.protection);
+        var SH = [
+          [!!(pr && pr.ti && pr.ti.on && pr.ti.n) && !prOld, 'Dangerous addresses blocked (list up to date)'],
+          [!!(pr && pr.geo && pr.geo.on && (pr.geo.cc || []).length), 'Risky countries blocked'],
+          [!!(gw && gw.ok && gw.on) && !gwNew, 'Router watch on, no unexplained changes'],
+          [!!secList.length && !secBad.length && !vuBad, 'Security checks passed, no known vulnerabilities'],
+          [vEnabled.length > 0 && vConn.length === vEnabled.length, 'VPN on, every tunnel connected'],
+          [adgAny, 'AdGuard ad and malware blocking on'],
+          [adgOn || !!(gw && gw.dnsfix && gw.dnsfix_active), 'Devices can’t skip AdGuard (Send DNS back to AdGuard)'],
+          [!prTried, 'No device tried a dangerous address']
+        ];
+        var shAll = !this.isAP() && SH.every(function(x){ return x[0]; });
+        var shSig = shAll ? 'on' : 'off';
+        if (shEl.__sig !== shSig){
+          shEl.__sig = shSig; shEl.hidden = !shAll;
+          if (shAll){
+            shEl.innerHTML = '<span class="ic">' + svg('shield') + '</span><span><b>Fully protected</b><small>All ' + SH.length + ' protections on</small></span>';
+            shEl.title = 'Fully protected:\n' + SH.map(function(x){ return '✓ ' + x[1]; }).join('\n') + '\n\nClick for the Security card.';
+            shEl.setAttribute('aria-label', 'Fully protected: all ' + SH.length + ' protections on');
+          }
+        }
+      }
       this.set('chips', chips.map(function(c){ return '<span class="mh-chip" ' + (c[0].charAt(0) === '#' ? 'data-act="' + c[0].slice(1) + '"' : 'data-route="' + c[0] + '"') + ' title="' + esc(c[3] || c[2]) + '"><i style="background:' + c[1] + '"></i><span class="t" data-f="' + esc(c[2]) + '" data-s="' + esc(shortOf(c[2])) + '">' + esc(c[2]) + '</span></span>'; }).join(''));
       this.fitChips();
 
@@ -2623,6 +2656,11 @@ return {
           sw('enabled', a.enabled, 'Send alerts', act.length ? 'Sending to ' + act.join(', ') : 'Set up a notification provider first') +
           '<label class="mh-mrow"><span><b>Notification providers</b><small>Where alerts go: Discord, Telegram, Gmail, Slack, Home Assistant. Set up one or more, each with its own test.</small></span><button class="mh-btn sec" data-m="goprov" style="margin:0">Open</button></label></div>' +
           '<div class="mh-mgrp" data-k="alert alerts notify notification message type"><h4>Alert me about</h4>' + T.map(function(t){ return sw('t-' + t[0], a.types[t[0]] !== false, t[1]); }).join('') + '</div>' +
+          /* 2.9.1 (owner): devices whose sign-ins don't alert (Router Home / Home Hub on his own PC kept signing in) */
+          '<div class="mh-mgrp" data-k="sign-in signin sign in login trusted trust my devices computer pc ssh admin home hub"><h4>Trusted for sign-ins</h4>' +
+            '<label class="mh-mrow" style="cursor:default"><span><b>Don’t alert when these devices sign in</b><small>Successful sign-ins to the admin page or over SSH from these devices don’t send an alert (handy for your own computer, or an app that keeps the router open). Failed sign-ins always alert. Other devices’ sign-ins now say which device it was.</small></span></label>' +
+            '<div data-trl></div>' +
+            '<label class="mh-mrow"><span><select id="mh-trsel" style="max-width:100%"></select></span><button class="mh-btn sec" data-m="tradd" style="margin:0">Add</button></label></div>' +
           '<div class="mh-mgrp" data-k="threshold schedule time when"><h4>Thresholds &amp; schedule</h4>' +
             '<label class="mh-mrow"><span><b>Temperature limit</b><small>Alert after 5 minutes above this</small></span><span><input type="number" id="mh-tf" min="' + (TU === 'C' ? 49 : 120) + '" max="' + (TU === 'C' ? 104 : 220) + '" value="' + (TU === 'C' ? Math.round((a.temp_f - 32) * 5 / 9) : a.temp_f) + '" style="width:76px"> °' + TU + '</span></label>' +
             '<label class="mh-mrow" data-k="ping latency high wan internet lag"><span><b>High ping limit</b><small>Internet ping (best of Cloudflare, Google, Quad9) over this for 5 minutes. All clear after 10 minutes under 80% of it.</small></span><span><input type="number" id="mh-pm" min="20" max="1000" value="' + (a.ping_ms || 75) + '" style="width:76px"> ms</span></label>' +
@@ -2662,7 +2700,8 @@ return {
                     speed_daily: g('speed_daily'), speed_hour: Number(md.querySelector('#mh-sh').value),
                     /* the Auto-heal switches are NOT sent from here (own window now): the router keeps whatever they are */
                     wifi_report: g('wifi_report'), speed_retest: g('speed_retest'), weekly_day: Number(md.querySelector('#mh-wd').value), weekly_hour: Number(md.querySelector('#mh-wh2').value),
-                    digest_types: DIGEST_TYPES.filter(function(k){ return g('dg-' + k); }), digest_hour: Number((md.querySelector('#mh-dgh') || {}).value || 18) };
+                    digest_types: DIGEST_TYPES.filter(function(k){ return g('dg-' + k); }), digest_hour: Number((md.querySelector('#mh-dgh') || {}).value || 18),
+                    login_trust: trust.slice() };
           return p;
         };
         var save = function(md){
@@ -2671,7 +2710,21 @@ return {
           if (p.enabled && !a.has_any) return Promise.reject(new Error('Set up a notification provider first (Notification providers → Open)'));
           return rpcx('machome', 'set_alerts', p).then(function(r){ if (!r || !r.ok) throw new Error((r && r.err) || 'could not save'); return r; });
         };
+        /* trusted devices: kept as MAC addresses (IPs can change); names come from the client list */
+        var trust = (Array.isArray(a.login_trust) ? a.login_trust : []).map(function(x){ return String(x).toLowerCase(); });
+        var cl = (self.clientsArr() || []).filter(function(c){ return c && c.mac; });
+        var nameOf = function(mac){ for (var i = 0; i < cl.length; i++) if (String(cl[i].mac).toLowerCase() === mac) return self.devName(cl[i], i) + (self.mh.priv ? '' : (cl[i].ip ? ' · ' + cl[i].ip : '')); return 'Device not on the network right now (' + (self.mh.priv ? '…' : mac.slice(-5)) + ')'; };
+        var drawTrust = function(md){
+          var box = md.querySelector('[data-trl]'), sel = md.querySelector('#mh-trsel'); if (!box || !sel) return;
+          box.innerHTML = trust.length ? trust.map(function(m){ return '<div class="mh-mrow"><span><b>' + esc(nameOf(m)) + '</b></span><button class="mh-btn sec" data-m="trdel" data-k="' + esc(m) + '" style="margin:0">Remove</button></div>'; }).join('')
+            : '<div class="mh-mrow" style="cursor:default"><span><small>No trusted devices yet: every sign-in sends an alert.</small></span></div>';
+          var opts = cl.map(function(c, i){ return [String(c.mac).toLowerCase(), self.devName(c, i) + (self.mh.priv ? '' : (c.ip ? ' · ' + c.ip : ''))]; }).filter(function(o){ return trust.indexOf(o[0]) < 0; });
+          opts.sort(function(x, y){ return x[1].localeCompare(y[1]); });
+          sel.innerHTML = '<option value="">Pick a device…</option>' + opts.map(function(o){ return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+        };
         var amd = self.openModal(html, {
+          tradd: function(md){ var v = (md.querySelector('#mh-trsel') || {}).value; if (v && trust.indexOf(v) < 0 && trust.length < 20){ trust.push(v); drawTrust(md); } },
+          trdel: function(md, b){ var k = b.getAttribute('data-k'); trust = trust.filter(function(x){ return x !== k; }); drawTrust(md); },
           goheal: function(){ self.openAutoheal(); },
           goprov: function(){ self.openProviders(); },
           unmute: function(md, b){
@@ -2702,6 +2755,7 @@ return {
               e.textContent = (ok.length ? 'Test sent to ' + ok.join(', ') + '. ' : '') + bad.join(' ');
             }).catch(function(err){ b.disabled = false; b.textContent = 'Send test'; e.style.color = ''; e.textContent = err.message; }); }
         });
+        drawTrust(amd);
         /* search: every word must appear in the row's label/description or its section's name/keywords.
            Rows are only hidden (display:none), so Save still sends every setting. */
         var q = amd.querySelector('.mh-al-q');

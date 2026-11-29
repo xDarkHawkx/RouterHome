@@ -364,6 +364,7 @@ function M.get_alerts()
         adg_watch = c.adg_watch == true, vpn_return = c.vpn_return ~= false,
         vuln_autofix = c.vuln_autofix == true, fw_autosec = c.fw_autosec == true,   -- 2.7.0, opt-in
         ev_keep_days = tonumber(c.ev_keep_days) or 14, digest_hour = tonumber(c.digest_hour) or 18,
+        login_trust = (type(c.login_trust) == "table" and #c.login_trust > 0) and c.login_trust or (cjson.empty_array or {}),   -- 2.9.1
         digest_types = type(c.digest_types) == "table" and c.digest_types or {}, mutes = (function()
             local m = {}; for k, u in pairs(type(c.mutes) == "table" and c.mutes or {}) do if tonumber(u) and tonumber(u) > os.time() then m[k] = tonumber(u) end end
             return next(m) and m or cjson.empty_object or {} end)() }
@@ -408,6 +409,14 @@ function M.set_alerts(args)
         local ok = {}; for _, k in ipairs(ALERT_TYPES) do ok[k] = true end
         local list = {}; for _, k in ipairs(args.digest_types) do if ok[k] then list[#list + 1] = k end end
         c.digest_types = list
+    end
+    -- 2.9.1: devices whose successful sign-ins (admin page + SSH) aren't alerted; failed sign-ins always are
+    if type(args.login_trust) == "table" then
+        local l = {}
+        for _, m in ipairs(args.login_trust) do
+            if type(m) == "string" and m:match("^%x%x:%x%x:%x%x:%x%x:%x%x:%x%x$") and #l < 20 then l[#l + 1] = m:lower() end
+        end
+        c.login_trust = l
     end
     if tonumber(args.weekly_day) then c.weekly_day = math.max(0, math.min(6, math.floor(tonumber(args.weekly_day)))) end
     if tonumber(args.weekly_hour) then c.weekly_hour = math.max(0, math.min(23, math.floor(tonumber(args.weekly_hour)))) end

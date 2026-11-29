@@ -586,6 +586,22 @@ Look         macOS or Android. "Android" switches the whole Home tab to a colorf
              pill buttons, Android-style switches, vivid playful icons and a Quick-
              Settings-style Control Center.
 
+Fully protected shield (2.9.2)
+             A green badge left of the search bar, shown ONLY when all 8 major protections
+             are on and nothing is wrong right now: dangerous addresses blocked (list up to
+             date), risky countries blocked, Router watch on with no unexplained changes,
+             security checks passed with no known vulnerabilities, VPN on with every tunnel
+             connected, AdGuard blocking on, devices can't skip AdGuard ("Send DNS back to
+             AdGuard"), and no device tried a dangerous address. Hover for the list, click
+             for the Security card. Main routers only; on narrower windows just the
+             shield icon shows.
+
+Trusted for sign-ins (Settings > Alerts, 2.9.2)
+             Pick devices (your own computer, or an app that keeps the router's page open)
+             whose successful sign-ins to the admin page or over SSH don't send an alert.
+             Sign-ins from any other device say which device it was. Failed sign-ins
+             always alert.
+
 Layout       Edit: move cards (◀ ▶), resize them (S / M / L) or hide them; Done when
              finished, Reset to undo everything. Saved per browser.
              The default (2.9.0): Last 24 Hours sits after AdGuard Home; AdGuard Home, Data

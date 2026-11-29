@@ -1150,15 +1150,43 @@ local function weather_tick(now, online)
 end
 
 -- ---------------------------------------------------------------- admin logins (web sessions + SSH)
-local sess_seen, ssh_mark = nil, nil
+local sess_seen, ssh_mark, web_mark = nil, nil, nil
+-- 2.9.1 (owner: Home Hub on his own PC set off sign-in alerts): "Trusted for sign-ins" devices (Settings > Alerts,
+-- alerts.json login_trust = MAC list). Their successful sign-ins aren't alerted; failed ones always are.
+local function ip_mac(ip)
+    for l in (readf("/proc/net/arp") or ""):gmatch("[^\n]+") do local a, m = l:match("^(%S+)%s+%S+%s+%S+%s+(%S+)"); if a == ip then return m:lower() end end
+end
+local function ip_label(ip)
+    for l in (readf("/tmp/dhcp.leases") or ""):gmatch("[^\n]+") do local a, nm = l:match("^%d+ %S+ (%S+) (%S+)"); if a == ip and nm ~= "*" then return nm .. " (" .. ip .. ")" end end
+    return ip
+end
+local function login_trusted(ip)
+    local t = (X.cfg.raw or {}).login_trust; if type(t) ~= "table" or not ip then return false end
+    local m = ip_mac(ip); if not m then return false end
+    for _, x in ipairs(t) do if type(x) == "string" and x:lower() == m then return true end end
+    return false
+end
 local function login_tick(now)
     -- web admin: GL creates /tmp/gl_token_<session> on each successful sign-in. Only names are compared, never contents.
     local cur_s, n = {}, 0
     for f in sh("ls /tmp 2>/dev/null | grep '^gl_token_'"):gmatch("[^\n]+") do cur_s[f] = true; n = n + 1 end
+    -- who signed in: GL's oui-rpc.lua logs "login successful, client: <ip>" to nginx's error.log (2.9.1)
+    local wl = {}
+    for l in sh("grep -F 'login successful, client: ' /var/log/nginx/error.log 2>/dev/null | tail -40"):gmatch("[^\n]+") do wl[#wl + 1] = l end
+    local ws = 1
+    if web_mark then for i = #wl, 1, -1 do if wl[i] == web_mark then ws = i + 1; break end end else ws = #wl + 1 end
+    web_mark = wl[#wl] or web_mark
     if sess_seen then
         local new = 0
         for f in pairs(cur_s) do if not sess_seen[f] then new = new + 1 end end
-        if new > 0 then alert("login", "🔑 Router admin sign-in", "Someone signed in to the router's admin page at **" .. os.date("%I:%M %p", now) .. "** (" .. n .. " active session" .. (n == 1 and "" or "s") .. ").\nIf this wasn't you, change the admin password.", "purple") end
+        local from, skipped = {}, 0
+        for i = ws, #wl do local ip = wl[i]:match("client: ([%d%.]+)"); if ip then if login_trusted(ip) then skipped = skipped + 1 else from[ip] = (from[ip] or 0) + 1 end end end
+        if next(from) then
+            for ip, c in pairs(from) do alert("login", "🔑 Router admin sign-in", "Admin page sign-in from **" .. ip_label(ip) .. "** at **" .. os.date("%I:%M %p", now) .. "**" .. (c > 1 and (" (" .. c .. " times)") or "") .. ".\nIf this wasn't you, change the admin password.", "purple") end
+        elseif new > 0 and skipped == 0 then
+            -- a new session but no log line (log rotated / older firmware): the old, anonymous alert
+            alert("login", "🔑 Router admin sign-in", "Someone signed in to the router's admin page at **" .. os.date("%I:%M %p", now) .. "** (" .. n .. " active session" .. (n == 1 and "" or "s") .. ").\nIf this wasn't you, change the admin password.", "purple")
+        end
     end
     sess_seen = cur_s
     -- SSH: dropbear log lines since the last check
@@ -1174,7 +1202,7 @@ local function login_tick(now)
         if l:find("auth succeeded", 1, true) and ip then ok_from[ip] = (ok_from[ip] or 0) + 1
         elseif (l:find("Bad password", 1, true) or l:find("Login attempt for nonexistent", 1, true) or l:find("Bad PAM", 1, true)) and ip then bad_from[ip] = (bad_from[ip] or 0) + 1 end
     end
-    for ip, c in pairs(ok_from) do alert("login", "🔑 SSH sign-in", "SSH login to the router from **" .. ip .. "**" .. (c > 1 and (" (" .. c .. " sessions)") or "") .. ".", "purple") end
+    for ip, c in pairs(ok_from) do if not login_trusted(ip) then alert("login", "🔑 SSH sign-in", "SSH login to the router from **" .. ip_label(ip) .. "**" .. (c > 1 and (" (" .. c .. " sessions)") or "") .. ".", "purple") end end
     for ip, c in pairs(bad_from) do alert("login", "⚠ Failed SSH sign-in", c .. " failed SSH login attempt" .. (c == 1 and "" or "s") .. " from **" .. ip .. "**.", "orange") end
 end
 
