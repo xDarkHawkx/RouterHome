@@ -6,6 +6,15 @@ installer again and choose 1. Your settings (Discord webhook, weather ZIP, NAS b
 etc.) are kept either way.
 
 
+VERSION 2.9.1  (2026-11-29)
+-------------------------
+  - Status chips at the top show what Protection blocks, when it's on: "Blocking 18.5M
+    dangerous addresses" and "23 countries blocked both ways" (hover for the full list and
+    when it last updated). Click one to jump to the Security card.
+  - The status chips use two rows when they don't fit on one, instead of shrinking the text.
+  - Removes the retired signing-key file left over from the 2.8.0 key switch (nothing used it).
+
+
 VERSION 2.9.0  (2026-11-29)
 -------------------------
 New since 2.8.0 (everything from the 2.9.0 betas):

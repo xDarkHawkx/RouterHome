@@ -1059,14 +1059,15 @@ var DOCK = [
   ['lanip','Network','net','indigo'],'|',['overview','System','gear','gray'],['upgrade','Upgrade','up','pink'],['@dnshub','DNS','dnsq','red']
 ];
 
-var MH_VERSION = '2.9.0', MH_BUILD = '2026-11-29';
+var MH_VERSION = '2.9.1', MH_BUILD = '2026-11-29';
 /* shown once per browser after an update (whatsNew): what changed in this version, in plain words */
 var WHATS_NEW = [
   'Protection (Settings → Protection): block known-bad addresses and whole countries, hold new devices until you approve them, and a daily summary. The Security card shows what was blocked, both directions, with a top 5.',
   'New Connections card: see which sites each device is talking to right now.',
   'Router watch (Security card): alerts if SSH keys, the admin password, scheduled jobs, services or open ports change, on repeated wrong passwords, on ports opened through UPnP, and when a device skips AdGuard (with an optional fix).',
   'Blocking countries “Both ways” now shows what it would cut before saving, and checks DNS and the VPN afterwards. The weekly report has a Security section.',
-  'A new default card layout (your own layout is kept if you changed it; Settings → Layout → Reset picks up the new one).'
+  'A new default card layout (your own layout is kept if you changed it; Settings → Layout → Reset picks up the new one).',
+  'Status chips at the top show what Protection blocks (dangerous addresses, countries) and use two rows instead of shrinking.'
 ];
 /* 2.7.1: a beta build has a pre-release version like 2.8.0-beta.1 (Control Center → Router Home updates → Beta) */
 var MH_BETA = /\d-?[a-z]/i.test(MH_VERSION);
@@ -1856,6 +1857,11 @@ return {
       var bh = this.backupHealth(m.nasB); if (bh) chips.push(['#nasbak', bh[0], bh[1]]);
       if (pr && ((pr.ti && pr.ti.on) || (pr.geo && pr.geo.on))){ var ph = (pr.stats && pr.stats.h24) || {};
         chips.push(['#gosec', prTried ? 'var(--mh-red)' : '#5856d6', prTried ? 'Device tried a dangerous address' : Number((ph.ti_in || 0) + (ph.ti_out || 0) + (ph.geo_in || 0) + (ph.geo_out || 0)).toLocaleString() + ' blocked in 24 h']); }
+      /* 2.9.0 (owner): what Protection is blocking, one chip each (only when that part is on); hover = the full line */
+      if (pr && pr.ti && pr.ti.on && pr.ti.n){ var tiA = Number(pr.ti.addrs || 0), tiS = tiA >= 1e6 ? (tiA / 1e6).toFixed(1) + 'M' : Number(tiA || pr.ti.n).toLocaleString();
+        chips.push(['#gosec', '#5856d6', 'Blocking ' + tiS + ' dangerous addresses', 'Dangerous addresses: blocking ' + (tiA >= 1e6 ? (tiA / 1e6).toFixed(1) + ' million' : tiS) + ' addresses known for malware, scams and hacking' + (pr.ti.t ? ' (updated ' + ago(nowS - pr.ti.t) + ')' : '')]); }
+      if (pr && pr.geo && pr.geo.on && (pr.geo.cc || []).length){ var gcc = pr.geo.cc, gBoth = pr.geo.dir === 'both';
+        chips.push(['#gosec', '#5856d6', gcc.length + ' countr' + (gcc.length === 1 ? 'y' : 'ies') + ' blocked' + (gBoth ? ' both ways' : ' incoming'), 'Countries (' + gcc.length + '): ' + gcc.map(ccName).join(', ') + (gBoth ? ', blocked both ways' : ', incoming only')]); }
       if (prOld) chips.push(['#gosec', 'var(--mh-orange)', 'Protection lists out of date']);
       if (gwNew) chips.push(['#gosec', 'var(--mh-red)', 'Router changed']);
       if (newDevs.length) chips.push(['clients', 'var(--mh-orange)', newDevs.length + ' new device' + (newDevs.length > 1 ? 's' : '')]);
@@ -1875,8 +1881,10 @@ return {
         if ((x = /^([\d,.]+) blocked in 24 h$/.exec(t))) return x[1] + ' blocked';
         if (t === 'Device tried a dangerous address') return 'Bad address tried';
         if (t === 'Protection lists out of date') return 'Lists out of date';
+        if ((x = /^Blocking (\S+) dangerous addresses$/.exec(t))) return x[1] + ' bad IPs';
+        if ((x = /^(\d+) countr(y|ies) blocked/.exec(t))) return x[1] + ' countr' + x[2];
         return t; };
-      this.set('chips', chips.map(function(c){ return '<span class="mh-chip" ' + (c[0].charAt(0) === '#' ? 'data-act="' + c[0].slice(1) + '"' : 'data-route="' + c[0] + '"') + ' title="' + esc(c[2]) + '"><i style="background:' + c[1] + '"></i><span class="t" data-f="' + esc(c[2]) + '" data-s="' + esc(shortOf(c[2])) + '">' + esc(c[2]) + '</span></span>'; }).join(''));
+      this.set('chips', chips.map(function(c){ return '<span class="mh-chip" ' + (c[0].charAt(0) === '#' ? 'data-act="' + c[0].slice(1) + '"' : 'data-route="' + c[0] + '"') + ' title="' + esc(c[3] || c[2]) + '"><i style="background:' + c[1] + '"></i><span class="t" data-f="' + esc(c[2]) + '" data-s="' + esc(shortOf(c[2])) + '">' + esc(c[2]) + '</span></span>'; }).join(''));
       this.fitChips();
 
       /* system window */
@@ -3748,9 +3756,9 @@ return {
       });
     },
     /* ---------------- NAS backup */
-    /* Status chips stay on ONE line: if they don't fit, step down text size / padding / gaps until they do
-       (the last step lets long labels end in "…"; the full text is in each chip's tooltip). Re-fitted only when
-       the chips or the available width change. */
+    /* Status chips: one line when they fit at a readable size; otherwise TWO lines with full labels (owner, 2026-11-29:
+       "they get too small"), then two lines with short labels; only phones fall back to smaller wrapped chips.
+       Re-fitted only when the chips or the available width change. */
     fitChips: function(){
       var el = this.q('chips'); if (!el) return;
       if (!el.clientWidth) return;                 /* not laid out yet: try again on the next paint */
@@ -3763,14 +3771,17 @@ return {
       el.classList.add('fit');                     /* measure the chips at their natural (unshrunk) width */
       var ok = false;
       el.classList.remove('wrap');
-      for (var s = 0; s < 2 && !ok; s++){          /* pass 1: full labels; pass 2: short labels ("VPN 3/3", "Secure"...) */
-        ts.forEach(function(t){ t.textContent = t.getAttribute(s ? 'data-s' : 'data-f'); });
-        for (var i = 0; i < L.length; i++){
-          el.style.setProperty('--chf', L[i][0]); el.style.setProperty('--chp', L[i][1]); el.style.setProperty('--chpa', L[i][2]); el.style.setProperty('--chg', L[i][3]);
-          if (fits()){ ok = true; break; }
-        }
-      }
+      var lvl = function(i){ el.style.setProperty('--chf', L[i][0]); el.style.setProperty('--chp', L[i][1]); el.style.setProperty('--chpa', L[i][2]); el.style.setProperty('--chg', L[i][3]); };
+      var lab = function(s){ ts.forEach(function(t){ t.textContent = t.getAttribute(s ? 'data-s' : 'data-f'); }); };
+      var rows = function(){ var tops = {}; Array.prototype.forEach.call(el.children, function(c){ tops[c.offsetTop] = 1; }); return Object.keys(tops).length; };
+      lab(0);
+      for (var i = 0; i < 2 && !ok; i++){ lvl(i); if (fits()) ok = true; }     /* one line, full labels, readable sizes only */
       el.classList.remove('fit');
+      if (!ok){                                    /* two lines: full labels, then short labels ("VPN 3/3", "Secure"...) */
+        el.classList.add('wrap');
+        for (var s = 0; s < 2 && !ok; s++){ lab(s); for (var j = 0; j < 2 && !ok; j++){ lvl(j); if (rows() <= 2) ok = true; } }
+        if (!ok) el.classList.remove('wrap');
+      }
       if (!ok){                                    /* phones / very narrow windows: short labels on two lines beat "O…" */
         el.style.setProperty('--chf', L[2][0]); el.style.setProperty('--chp', L[2][1]); el.style.setProperty('--chpa', L[2][2]); el.style.setProperty('--chg', L[2][3]);
         el.classList.add('wrap');

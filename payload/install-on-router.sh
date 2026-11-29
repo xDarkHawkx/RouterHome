@@ -33,6 +33,8 @@ TS=$(date +%Y%m%d-%H%M%S)
 gzip -9 -c $X/www/views/gl-sdk4-ui-machome.common.js > /www/views/gl-sdk4-ui-machome.common.js.gz
 chmod 755 /usr/bin/machome-sampler /usr/bin/machome-speedtest /etc/init.d/machome /etc/init.d/machome-st
 if [ -f /usr/sbin/machome-vpn-rps ]; then chmod 755 /usr/sbin/machome-vpn-rps; fi
+# 2.9.1: the 2.8.0 signing-key switch is finished; the retired public key is no longer read by anything
+rm -f /usr/share/machome/release-old.pub
 # alerts off until a webhook is added in the UI; nightly speed test at 4 AM
 [ -f /etc/machome/alerts.json ] || { echo '{"enabled":false,"speed_daily":true,"speed_hour":4}' > /etc/machome/alerts.json; chmod 600 /etc/machome/alerts.json; }
 # survive firmware upgrades ("keep settings")
