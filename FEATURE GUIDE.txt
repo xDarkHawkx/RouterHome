@@ -377,6 +377,61 @@ GL.INET UTILITIES TOOLKIT  (the last card on the page)
 
 TOP DEVICES BY DATA      Biggest users over 24 hours and 7 days.
 
+CONNECTIONS  (2.9.0)
+  Press "Show live connections" to see which websites each device is talking to right
+  now: the website (from your AdGuard's recent lookups), the country, the type (for
+  example TCP 443 = secure web) and how much data. Pick a device to see only its
+  connections. Anything on the known-bad list (Settings > Protection) shows in red.
+  "Show countries" downloads a free country lookup list once (about 1 MB, kept in
+  memory, not on the router's storage). Nothing is stored; it refreshes every 5
+  seconds only while you watch, and Stop ends it. On an access point, see the main
+  router's Home tab instead.
+
+PROTECTION  (Settings > Protection, 2.9.0; main router only, all optional)
+  - Block known-bad addresses: free lists of malware servers, botnets and hijacked
+    networks (Spamhaus DROP, FireHOL level 1; private and reserved ranges removed so
+    your own network is never blocked), downloaded daily and loaded into the router's
+    own firewall, both ways. An alert when a device here tries to reach one (one per
+    device and address per day). "Always allow" for addresses you trust.
+  - Block countries: two-letter country codes (CN, RU, ...), lists from ipdeny.com,
+    updated weekly. Incoming only (recommended: nobody there can start a connection to
+    you; replies to your own browsing still work) or both ways (your devices can't
+    reach them either). Choosing both ways first shows which devices have connections
+    open into those countries right now (and warns if one is your DNS server); press
+    Save again to go ahead. Afterwards it checks that DNS and the VPN tunnels still work
+    and offers Incoming only if not. Optional alert each time a device here is blocked.
+  - Watch the router (on unless switched off; only watches): alerts when SSH keys, the
+    admin password, scheduled jobs, the startup script, services, user accounts or open
+    ports change (checked every 5 minutes; "That was me" in the Security card clears it;
+    firmware and Router Home updates start fresh), after 3 wrong admin passwords from one
+    address within 10 minutes, when a device opens a port through UPnP, and when a
+    device skips AdGuard (its own DNS server, encrypted DNS, or DNS over HTTPS to a
+    well-known service). Shown in the Security card's "Router watch" panel and in the
+    weekly report's Security section.
+  - Send DNS back to AdGuard (optional): DNS questions to any other server are answered
+    by your DNS server instead, and encrypted DNS (port 853) is refused so devices fall
+    back. AdGuard lists those lookups under the router. DNS over HTTPS can't be redirected.
+  - Hold new devices until I approve them: a device never seen on your network gets
+    no internet (GL's own client block list) until you press Approve on the "New
+    device waiting" banner; Keep blocked leaves it blocked. Devices already here count
+    as approved; guest Wi-Fi devices can be let through. Phones that use a "private
+    Wi-Fi address" can look new again now and then.
+  - Daily summary alert (optional): how many connections were blocked.
+  - Security card: the protections that are on appear at the bottom of the card, with
+    the size of the known-bad list, the blocked countries, and blocked connections over
+    24 hours, 7 days and 30 days (your devices to bad addresses, internet to you,
+    incoming and outgoing for countries). At the top: connections in the last 24 hours and how
+    many were blocked (with a percentage ring). Two tabs, Inbound (the internet trying to reach
+    you) and Outbound (your devices trying to reach out), each with its own top 5 most blocked
+    this week (countries, or dangerous addresses with their country). Click Settings to change them.
+    If a device here tried to reach a dangerous address, the panel turns red: "See what happened"
+    lists each device, the address, its country, how many times and when; Clear turns the
+    warning off until the next attempt (the list stays under "Past blocked attempts").
+  Works with both firewall types GL uses (fw3/iptables on OpenWrt 21, fw4/nftables on
+  OpenWrt 23). The lists live in memory and are downloaded again after a restart;
+  rules come back by themselves after GL's pages restart the firewall. Turning a
+  switch off removes its rules completely.
+
 SPEED TEST
   - Uses Ookla's Speedtest (only if you accepted Ookla's terms during install).
   - Buttons: Test Internet (no VPN), Test VPN, Test Both (Internet + every tunnel).
@@ -533,6 +588,9 @@ Look         macOS or Android. "Android" switches the whole Home tab to a colorf
 
 Layout       Edit: move cards (◀ ▶), resize them (S / M / L) or hide them; Done when
              finished, Reset to undo everything. Saved per browser.
+             The default (2.9.0): Last 24 Hours sits after AdGuard Home; AdGuard Home, Data
+             This Month, Clients and Top Devices are medium size. A layout you changed
+             before 2.9.0 stays as it was; Reset switches it to the new default.
 
 Accent color (macOS look only) Like macOS's Appearance settings: Multicolor, Blue,
              Purple, Pink, Red, Orange, Yellow, Green or Graphite. Buttons, switches,

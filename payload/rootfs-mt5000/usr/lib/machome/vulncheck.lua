@@ -39,11 +39,9 @@ end
 V.cmp = cmp
 
 -- ---------------------------------------------------------------- the advisory list (signed)
--- 2.8.0 key rotation: the new key, or (only during the switch) the previous one. Remove the fallback next release.
-local PUB_OLD = "/usr/share/machome/release-old.pub"
+-- 2.9.0: only the current release key (the 2.8.0 key switch is finished)
 local function verify(file, sig)
-    if os.execute("usign -V -q -m " .. q(file) .. " -p " .. PUB .. " -x " .. q(sig) .. " >/dev/null 2>&1") == 0 then return true end
-    return readf(PUB_OLD) ~= nil and os.execute("usign -V -q -m " .. q(file) .. " -p " .. PUB_OLD .. " -x " .. q(sig) .. " >/dev/null 2>&1") == 0
+    return os.execute("usign -V -q -m " .. q(file) .. " -p " .. PUB .. " -x " .. q(sig) .. " >/dev/null 2>&1") == 0
 end
 function V.load_adv()
     -- the downloaded list (signature checked when it was downloaded AND again now) if it's at least as new as the built-in one

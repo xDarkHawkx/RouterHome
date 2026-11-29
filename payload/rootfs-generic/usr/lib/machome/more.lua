@@ -410,7 +410,7 @@ function P.adg_status()
     for _, e in ipairs(type(st.top_upstreams_avg_time) == "table" and st.top_upstreams_avg_time or {}) do
         for k, v in pairs(e) do if tonumber(v) then out.up[#out.up + 1] = { name = k, ms = math.floor(tonumber(v) * 1000 + 0.5) } end end
     end
-    out.top_blocked = top(st.top_blocked_domains, 4)
+    out.top_blocked = top(st.top_blocked_domains, 5)
     out.series = type(st.dns_queries) == "table" and st.dns_queries or {}
     out.series_blocked = type(st.blocked_filtering) == "table" and st.blocked_filtering or {}
     out.interval = st.time_units or "hours"
@@ -527,6 +527,27 @@ function P.adg_querylog(domain)
         end
     end
     return { ok = true, none = true }
+end
+
+--- 2.9.0 Connections card: the newest <limit> answered lookups, as { name, ips = {address…} } (read-only), so the
+--- card can show which website an address belongs to. Nothing is stored beyond a 30-second cache in /tmp.
+function P.adg_recent(limit)
+    local c = P.adg_cfg()
+    if (c.url or "") == "" then return nil end
+    local d = adg_get(c, "/control/querylog?limit=" .. math.max(50, math.min(1000, tonumber(limit) or 500))); os.remove(AUTH)
+    if type(d) ~= "table" or type(d.data) ~= "table" then return nil end
+    local out = {}
+    for _, e in ipairs(d.data) do
+        local qn = type(e.question) == "table" and type(e.question.name) == "string" and e.question.name:lower():gsub("%.$", "") or nil
+        if qn then
+            local ips = {}
+            for _, a in ipairs(type(e.answer) == "table" and e.answer or {}) do
+                local v = tostring(a.value or ""); if v:match("^%d+%.%d+%.%d+%.%d+$") then ips[#ips + 1] = v end
+            end
+            if #ips > 0 then out[#out + 1] = { name = qn, ips = ips } end
+        end
+    end
+    return out
 end
 
 -- ================================================================= device pause (GL's own client block list)

@@ -257,7 +257,7 @@ end
 -- ---------------- Discord alerts settings (webhook never returned to the page in full)
 local ALERTS = "/etc/machome/alerts.json"
 local WH_PAT = "^https://[%w%.]*discord[%w]*%.com/api/webhooks/%d+/[%w_%-]+$"
-local ALERT_TYPES = { "vpn", "dns", "wan", "newdev", "security", "temp", "firmware", "upgrade", "speed", "login", "weekly", "backup", "health", "config", "isp", "wifi", "schedule", "presence", "data", "upload", "travel", "devwatch", "monthly", "ping", "adspike", "rhupdate", "vuln" }
+local ALERT_TYPES = { "vpn", "dns", "wan", "newdev", "security", "temp", "firmware", "upgrade", "speed", "login", "weekly", "backup", "health", "config", "isp", "wifi", "schedule", "presence", "data", "upload", "travel", "devwatch", "monthly", "ping", "adspike", "rhupdate", "vuln", "protect" }
 
 -- event timeline (written by extras.lua for every alert): newest first, last 100
 function M.get_events()
@@ -895,6 +895,24 @@ end
 function M.vuln_check() local V = vul(); if V.running() then return { ok = true, running = true } end; return { ok = V.start("run"), running = true } end
 function M.vuln_accept() local okA, r = pcall(vul().accept); if not okA then return { ok = false, err = tostring(r):sub(1, 120) } end; return { ok = true } end   -- sweep: "These are expected" (2.7.0)
 function M.vuln_fix(a) local id = type(a) == "table" and a.id; if type(id) ~= "string" or not id:match("^[%w%-%._]+$") then return { ok = false, err = "bad request" } end; return vul().fix(id) end
+-- 2.9.0 protection (protect.lua): known-bad addresses, country blocking, hold new devices, live connections
+local function prot() return dofile("/usr/lib/machome/protect.lua") end
+local function prot_pause(mac, on, ip) local ok = more().pause(mac, on, ip, lrpc); return ok == true end
+function M.prot_status() local ok, r = pcall(function() return prot().status() end); if not ok then return { ok = false, err = tostring(r):sub(1, 150) } end; return r end
+function M.prot_set(a) local ok, r = pcall(function() return prot().set(a) end); if not ok then return { ok = false, err = tostring(r):sub(1, 150) } end; return r end
+function M.prot_decide(a) a = type(a) == "table" and a or {}; return prot().decide(a.mac, a.allow == true, prot_pause) end
+-- 2.9.0: "Clear" on the Security card's blocked-attempt warning (the list stays; only new attempts turn it red again)
+function M.prot_clear() return prot().clear_out() end
+-- 2.9.0: "Allow" on a blocked address (Security card): adds it to the allow list
+function M.prot_allow(a) a = type(a) == "table" and a or {}; return prot().allow_add(a.ip) end
+-- beta.3 router watch + "Both ways" check
+function M.prot_guard_ack() return prot().guard_ack() end
+function M.prot_dns_dismiss(a) a = type(a) == "table" and a or {}; return prot().guard_dns_dismiss(a.ip) end
+function M.prot_bothcheck(a) local ok, r = pcall(function() return prot().bothcheck(type(a) == "table" and a.cc or nil) end); if not ok then return { ok = false, err = tostring(r):sub(1, 150) } end; return r end
+function M.prot_health() local ok, r = pcall(function() return prot().health() end); if not ok then return { ok = false, err = tostring(r):sub(1, 150) } end; return r end
+function M.prot_conns(a) local ok, r = pcall(function() return prot().conns(type(a) == "table" and a.src or nil) end); if not ok then return { ok = false, err = tostring(r):sub(1, 150) } end; return r end
+function M.prot_geodb() local P = prot(); if P.running() then return { ok = true, busy = true } end; return { ok = P.start("geodb"), busy = true } end
+function M.prot_update() local P = prot(); if P.running() then return { ok = true, busy = true } end; return { ok = P.start("apply"), busy = true } end
 --- Security recommendations (2.6.7): "Turn on" for one check that never passed on this router. Same commands as the
 --- installer's optional changes; every change writes /root/machome-backup/undo-sec-<id>.sh. HTTPS-only is done by the
 --- page through GL's own local-access setting. SSH key-only needs at least one SSH key (else it would lock SSH out).

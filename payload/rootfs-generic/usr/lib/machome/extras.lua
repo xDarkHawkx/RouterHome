@@ -45,7 +45,7 @@ end
 -- ---------------------------------------------------------------- config
 local DEF = { webhook = "", enabled = false, temp_f = 185, ping_ms = 75, speed_daily = true, speed_hour = 3,
     types = { vpn = true, dns = true, wan = true, newdev = true, security = true, temp = true, firmware = true, upgrade = true, speed = true,
-              login = true, weekly = true, backup = true, health = true, config = true, isp = true, wifi = true, schedule = true, presence = true, data = true, upload = true, travel = true, devwatch = true, monthly = true, ping = true, adspike = true, rhupdate = true, vuln = true } }
+              login = true, weekly = true, backup = true, health = true, config = true, isp = true, wifi = true, schedule = true, presence = true, data = true, upload = true, travel = true, devwatch = true, monthly = true, ping = true, adspike = true, rhupdate = true, vuln = true, protect = true } }
 local function load_cfg()
     local c = jread(ALERTS, {})
     local out = { webhook = c.webhook or "", enabled = c.enabled == true, temp_f = tonumber(c.temp_f) or DEF.temp_f, ping_ms = tonumber(c.ping_ms) or DEF.ping_ms,
@@ -167,6 +167,9 @@ if not okT or type(TRAVEL) ~= "table" then TRAVEL = nil; os.execute("logger -t m
 -- 2026-11-18: more Network Health data, more repairs, forgetting removed VPNs (shared module)
 local okN, NP = pcall(dofile, "/usr/lib/machome/netplus.lua")
 if not okN or type(NP) ~= "table" then os.execute("logger -t machome 'netplus module not loaded: " .. tostring(NP):gsub("'", ""):sub(1, 120) .. "'"); NP = nil end
+-- 2.9.0 protection (known-bad addresses, country blocking, hold new devices): protect.lua, all opt-in
+local okPR, PROT = pcall(dofile, "/usr/lib/machome/protect.lua")
+if not okPR or type(PROT) ~= "table" then os.execute("logger -t machome 'protect module not loaded: " .. tostring(PROT):gsub("'", ""):sub(1, 120) .. "'"); PROT = nil end
 X.np = NP
 
 -- ---------------------------------------------------------------- labels (tunnel -> name/provider/peer)
@@ -966,6 +969,32 @@ local VSTATE, VOUT = EDIR .. "/vuln_state.json", DIR .. "/vuln.json"
 local vst, vu_local, vu_seen = nil, 0, 0
 local VWORDS = { infected = "🚨 Signs of infection", exposed = "⚠ Exposed", update = "⬆ Firmware update needed", suspicious = "⚠ Suspicious file", notice = "📰 New GL.iNet security notice", unusual = "🔎 Unusual activity" }
 local RESET_HOW = "**⚠ Factory reset recommended.** Don't restore a backup of this router's settings. Reset it (System → Reset firmware, or hold the reset button about 10 s), set it up again with a NEW admin password, install the latest firmware, then reinstall Router Home."
+-- 2.9.0 protection: block/allow a device with GL's own client block list (same as the Pause button), and the
+-- minute tick (self-healing firewall rules, list refresh, alerts for blocked connections, daily summary)
+local function prot_pause(mac, on, ip)
+    local okm, M = pcall(dofile, "/usr/lib/machome/more.lua")
+    if not okm or type(M) ~= "table" or not M.pause then return false end
+    local ok = M.pause(mac, on, ip, lrpc); return ok == true
+end
+function X.protect_tick(now)
+    if not PROT then return end
+    local hooks = { alert = alert, name = function(mac, ip)
+        mac = tostring(mac or ""):upper()
+        if mac ~= "" and not names[mac] then pcall(snapshot) end
+        if names[mac] and names[mac].name then return names[mac].name end
+        for _, n in pairs(names) do if n.ip == ip and n.name then return n.name end end
+        return nil
+    end }
+    local ok, e = pcall(PROT.tick, now, hooks)
+    if not ok then os.execute("logger -t machome 'protect tick: " .. tostring(e):gsub("'", ""):sub(1, 150) .. "'") end
+    -- beta.3 router watch (changes to the router, failed sign-ins, UPnP, devices skipping AdGuard): runs even when
+    -- the blocklists are off, and on access points (router changes + sign-ins only there)
+    if PROT.guard_tick then
+        local okg, eg = pcall(PROT.guard_tick, now, hooks)
+        if not okg then os.execute("logger -t machome 'router watch: " .. tostring(eg):gsub("'", ""):sub(1, 150) .. "'") end
+    end
+end
+
 function X.vuln_tick(now, online)
     vst = vst or jread(VSTATE, {}); if type(vst) ~= "table" then vst = {} end
     vst.notified = type(vst.notified) == "table" and vst.notified or {}
@@ -1206,6 +1235,15 @@ local function weekly_tick(now)
     -- backups
     local nb = jread(EDIR .. "/nasbackup-state.json", nil)
     if nb and nb.last then fields[#fields + 1] = { name = "💾 NAS backup", value = nb.last_ok and ("Last good backup " .. os.date("%a %b %d, %I:%M %p", nb.last_ok)) or "⚠ No successful backup yet", inline = false } end
+    -- security (beta.3, owner's pick): blocked connections, new devices, router changes, failed sign-ins, UPnP, DNS
+    do
+        local sl = {}
+        if PROT and PROT.guard_week then local okw, l = pcall(PROT.guard_week, now); if okw and type(l) == "table" then for _, x in ipairs(l) do sl[#sl + 1] = x end end end
+        local nd = 0; for _, e in ipairs(events) do if (e.t or 0) > since and (e.k == "newdev" or tostring(e.ti):find("New device held", 1, true)) then nd = nd + 1 end end
+        table.insert(sl, math.min(#sl + 1, 3), nd > 0 and ("New devices: **" .. nd .. "**.") or "No new devices joined.")
+        local v = table.concat(sl, "\n"); if #v > 1000 then v = v:sub(1, 1000) .. "…" end
+        fields[#fields + 1] = { name = "🛡 Security", value = v, inline = false }
+    end
     alert("weekly", "🗓 Weekly router report", "Here's how your network did over the last 7 days.", "blue", fields)
 end
 
@@ -1435,6 +1473,7 @@ function X.tick(ctx)
         pcall(X.zram_tick, now, online, upgraded)
         if online then pcall(X.rhupd_tick, now) end
         pcall(X.vuln_tick, now, online)
+        pcall(X.protect_tick, now)
         if online then pcall(X.fwauto_tick, now) end
         -- security transitions
         if ctx.sec and #ctx.sec > 0 then
@@ -1455,8 +1494,14 @@ function X.tick(ctx)
             snapshot()
             for _, m in ipairs(ctx.newmacs) do
                 local n = names[m] or {}
-                alert("newdev", "📱 New device joined", "**" .. tostring(n.name or "Unknown device") .. "** connected for the first time.", "blue",
-                    { { name = "IP", value = tostring(n.ip or "?"), inline = true }, { name = "MAC", value = m, inline = true } })
+                local nm = tostring(n.name or "Unknown device")
+                local flds = { { name = "IP", value = tostring(n.ip or "?"), inline = true }, { name = "MAC", value = m, inline = true } }
+                -- 2.9.0 "Hold new devices until I approve them" (Settings → Protection, opt-in)
+                if PROT and PROT.should_hold(n.ip) and PROT.hold(m, n.ip, n.name, prot_pause) then
+                    alert("protect", "🔒 New device held: " .. nm, "**" .. nm .. "** joined for the first time and has **no internet** until you approve it: open the Home tab and press **Approve** on the “New device waiting” banner (or Keep blocked). You turned this on in Settings → Protection.", "orange", flds)
+                else
+                alert("newdev", "📱 New device joined", "**" .. nm .. "** connected for the first time.", "blue", flds)
+                end
             end
         end
         if online then firmware_tick(now) end

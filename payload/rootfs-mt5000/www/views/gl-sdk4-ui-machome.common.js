@@ -90,6 +90,9 @@ var CSS = [
 "#machome .mh-win{background:var(--mh-glass);border:.5px solid var(--mh-glass-b);border-radius:14px;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:var(--mh-shadow);overflow:hidden;display:flex;flex-direction:column;animation:mhIn .45s cubic-bezier(.2,.8,.2,1) both}",
 "#machome .mh-win.wide{grid-column:span 2}",
 "#machome .mh-win.full{grid-column:1/-1;order:3}",
+"#machome .mh-secgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px}",
+"#machome .mh-secgrid>div{display:flex;flex-direction:column;min-width:0}",
+"@container mh (max-width:760px){#machome .mh-secgrid{grid-template-columns:minmax(0,1fr);gap:0}}",
 /* weather-style alert banner */
 "#machome .mh-wx{margin:14px 28px 0;display:flex;flex-direction:column;gap:8px}",
 "@container mh (max-width:760px){#machome .mh-wx{margin:10px 12px 0}#machome .mh-wxi{flex-wrap:wrap}#machome .mh-wxi .ac{width:100%;justify-content:flex-end}}",
@@ -609,7 +612,7 @@ var CSS = [
 "#machome .mh-dbars{display:flex;align-items:flex-end;gap:2px;height:54px;margin-top:10px}#machome .mh-dbars i{flex:1;min-width:2px;border-radius:2px 2px 0 0;background:var(--mh-blue);opacity:.75}#machome .mh-dbars i.t{opacity:1}",
 "#machome .mh-sph svg{display:block;width:100%;height:auto}#machome .mh-sph .lg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;margin-top:6px}#machome .mh-sph .lg span{display:inline-flex;align-items:center;gap:5px}#machome .mh-sph .lg i{width:10px;height:10px;border-radius:3px;display:inline-block}",
 "#machome .mh-seg2{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:var(--mh-track);margin-bottom:6px}#machome .mh-seg2 button{border:0;background:none;font:inherit;font-size:11px;font-weight:600;padding:4px 10px;border-radius:7px;cursor:pointer;color:var(--mh-text2)}#machome .mh-seg2 button.on{background:var(--mh-glass);color:var(--mh-text)}",
-"#machome .mh-adb div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px;padding:5px 0}#machome .mh-adb i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--mh-red);opacity:.75;display:block}",
+"#machome .mh-adb div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px;padding:5px 0}#machome .mh-adb i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--mh-teal,#30b0a0);opacity:.8;display:block}",
 "#machome-modal .mh-dsec{margin-top:14px;padding-top:10px;border-top:.5px solid var(--mh-track)}#machome-modal .mh-dsec h4{margin:0 0 6px;font-size:12px}#machome-modal .mh-dsec small{color:var(--mh-text2)}#machome-modal .mh-days{display:flex;gap:4px;margin:6px 0}",
 "#machome-modal .mh-days button{width:30px;height:30px;border-radius:50%;border:0;font:inherit;font-weight:700;font-size:11px;cursor:pointer;background:var(--mh-track);color:var(--mh-text)}#machome-modal .mh-days button.on{background:var(--mh-blue);color:#fff}#machome-modal .mh-trow{display:flex;gap:8px;align-items:center;font-size:12px}#machome-modal .mh-trow input[type=time]{width:auto}",
 "#machome-modal .mh-dsec label:has(input[type=checkbox]),#machome-modal label:has(#mh-dun){display:flex;gap:8px;align-items:center;margin:4px 0}#machome-modal .mh-dsec input[type=checkbox],#machome-modal #mh-dun{width:auto;margin:0;flex:none}",
@@ -717,7 +720,7 @@ var CSS = [
 "#machome .mh-svc.mh-scroll{min-height:118px;align-content:start}",
 "#machome .mh-body[data-k=sen],#machome .mh-body[data-k=vpn],#machome .mh-body[data-k=adg]{display:flex;flex-direction:column}",
 "#machome .mh-body[data-k=sen]>.mh-rows,#machome .mh-body[data-k=vpn]>.mh-rows{flex:1}#machome .mh-body[data-k=sen]>.mh-rows>.mh-r,#machome .mh-body[data-k=vpn]>.mh-rows>.mh-r{flex:1;align-content:center}",
-"#machome .mh-body[data-k=adg]>.mh-btn{align-self:flex-start;margin-top:auto}#machome .mh-body[data-k=adg]>.mh-kv{margin-bottom:10px}",
+"#machome .mh-body[data-k=adg]>.mh-adgbtns{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center}#machome .mh-body[data-k=adg]>.mh-kv{margin-bottom:10px}",
 "#machome .mh-cstat{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
 "#machome .mh-cstat>b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}",
 "#machome .mh-cstat>span{color:var(--mh-text2);font-weight:500}",
@@ -745,6 +748,7 @@ var CSS = [
 "#machome .mh-svc div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 "#machome .mh-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:8px;border:0;background:var(--mh-blue);color:#fff;font-weight:600;font-size:12px;font-family:inherit;cursor:pointer;margin:8px 8px 0 0;text-decoration:none}",
 "#machome .mh-btn.sec{background:var(--mh-track);color:var(--mh-text)}",
+"#machome .mh-btn.sm{padding:5px 11px;margin:0}#machome .mh-pan .mh-sec{margin:12px 0 4px}#machome .mh-pan .mh-empty{font-size:12px;padding:4px 0 0}#machome .mh-cktog small{color:var(--mh-blue)}",
 "#machome .mh-btn:hover{filter:brightness(1.08)}",
 "#machome .mh-empty{color:var(--mh-text2);padding:6px 0}",
 "#machome .mh-pv{display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle}",
@@ -895,6 +899,7 @@ var SETK = {
   'Live wallpaper': 'live wallpaper background animated animation moving morphing colors motion battery',
   'Layout': 'layout cards move resize hide show arrange order rearrange edit size',
   'Alerts': 'discord telegram gmail email slack home assistant alerts notifications notify webhook messages vpn upload temperature speed test weekly monthly report offline router home update updates new version github firmware upgrade zram digest mute',
+  'Protection': 'protection firewall block blocklist blocked known bad malicious malware spamhaus firehol country countries geo geoip quarantine hold new device devices approve allow list connections',
   'Notification providers': 'notification providers provider discord telegram gmail email mail slack home assistant homeassistant ha phone push webhook bot app password test router name friendly',
   'Auto-heal': 'auto-heal autoheal auto fix autofix self-heal self heal repair fixes automatic restart reboot failover tunnel vpn server switch wifi band internet renew dns tailscale',
   'NAS backup': 'nas backup backups ftp ftps webdav scp ssh restore verify schedule copy synology',
@@ -959,7 +964,7 @@ function alertKind(id){
 var DIGEST_TYPES = ['newdev', 'config', 'login', 'presence', 'schedule', 'devwatch', 'wifi', 'upload', 'speed', 'backup', 'health', 'isp', 'data', 'firmware'];
 var KIND_NAMES = { vpn: 'VPN', wan: 'Internet', dns: 'DNS', ping: 'High ping', newdev: 'New device', security: 'Security', temp: 'Temperature', firmware: 'Firmware', upgrade: 'Firmware upgrade',
   speed: 'Speed test', login: 'Sign-in', weekly: 'Weekly report', backup: 'NAS backup', health: 'Router health', config: 'Settings changed', isp: 'Internet speed',
-  wifi: 'Wi-Fi report', schedule: 'Schedule', presence: 'Who’s home', data: 'Data cap', upload: 'Unusual upload', devwatch: 'Watched device', monthly: 'Monthly summary', travel: 'Travel', adspike: 'Unusual blocking', rhupdate: 'Router Home update', vuln: 'Vulnerability' };
+  wifi: 'Wi-Fi report', schedule: 'Schedule', presence: 'Who’s home', data: 'Data cap', upload: 'Unusual upload', devwatch: 'Watched device', monthly: 'Monthly summary', travel: 'Travel', adspike: 'Unusual blocking', rhupdate: 'Router Home update', vuln: 'Vulnerability', protect: 'Protection' };
 function bytes(n){ n = Number(n) || 0; var u = ['B','KB','MB','GB','TB','PB'], i = 0; while (n >= 1024 && i < u.length - 1){ n /= 1024; i++; } return (i ? n.toFixed(n < 10 ? 2 : n < 100 ? 1 : 0) : n) + ' ' + u[i]; }
 function rate(bps){ var b = (Number(bps) || 0) * 8; if (b >= 1e9) return [(b/1e9).toFixed(2),'Gbps']; if (b >= 1e6) return [(b/1e6).toFixed(b >= 1e8 ? 0 : 1),'Mbps']; if (b >= 1e3) return [(b/1e3).toFixed(0),'Kbps']; return [b.toFixed(0),'bps']; }
 function dur(s){ s = Math.floor(Number(s) || 0); var d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60); return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + m + 'm'; }
@@ -1021,6 +1026,11 @@ var QRGEN = (function(){ var define, module, exports;
 var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8']; return qrcode; })();
 
+/* country code -> name in the page's language (2.9.0; Windows can't show flag emoji, so names, not flags) */
+/* country presets for Settings > Protection (owner): Recommended = the usual attack sources few homes need; Thorough = the owner's 23 */
+var CC_PRESET = { rec: ['ru', 'cn', 'kp', 'ir', 'by'], all: ['ru', 'cn', 'in', 'kp', 'ir', 'by', 'vn', 'br', 'id', 'pk', 'ng', 'bd', 'th', 'tr', 'ua', 'ro', 'kz', 'eg', 'ph', 'mx', 'ar', 'co', 've'] };
+function ccName(cc){ cc = String(cc || '').toUpperCase(); try { var n = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }).of(cc); if (n && n !== cc) return n; } catch (e) {} return cc; }
+
 function win(key, title, opts){
   opts = opts || {};
   return '<section class="mh-win' + (opts.wide ? ' wide' : '') + (opts.cls ? ' ' + opts.cls : '') + '" data-card="' + key + '" style="animation-delay:' + (opts.delay || 0) + 'ms">' +
@@ -1042,7 +1052,15 @@ var DOCK = [
   ['lanip','Network','net','indigo'],'|',['overview','System','gear','gray'],['upgrade','Upgrade','up','pink'],['@dnshub','DNS','dnsq','red']
 ];
 
-var MH_VERSION = '2.8.0', MH_BUILD = '2026-11-26';
+var MH_VERSION = '2.9.0', MH_BUILD = '2026-11-29';
+/* shown once per browser after an update (whatsNew): what changed in this version, in plain words */
+var WHATS_NEW = [
+  'Protection (Settings → Protection): block known-bad addresses and whole countries, hold new devices until you approve them, and a daily summary. The Security card shows what was blocked, both directions, with a top 5.',
+  'New Connections card: see which sites each device is talking to right now.',
+  'Router watch (Security card): alerts if SSH keys, the admin password, scheduled jobs, services or open ports change, on repeated wrong passwords, on ports opened through UPnP, and when a device skips AdGuard (with an optional fix).',
+  'Blocking countries “Both ways” now shows what it would cut before saving, and checks DNS and the VPN afterwards. The weekly report has a Security section.',
+  'A new default card layout (your own layout is kept if you changed it; Settings → Layout → Reset picks up the new one).'
+];
 /* 2.7.1: a beta build has a pre-release version like 2.8.0-beta.1 (Control Center → Router Home updates → Beta) */
 var MH_BETA = /\d-?[a-z]/i.test(MH_VERSION);
 var MH_REPO = 'https://github.com/xDarkHawkx/RouterHome';   /* updates come from this repo's GitHub Releases */
@@ -1094,7 +1112,12 @@ var ABOUT = [
   ['Choose network', 'Button on the Wi-Fi Uplink card. Saved networks connect with one click (no password needed). Nearby networks come from a ~20-second scan, strongest first, with band and security. “Join a hidden network” for networks that don’t broadcast. Business (802.1X) networks: use GL’s Internet page. While it switches (up to a minute) the router’s own Wi-Fi stays up but internet pauses.'],
   ['VPN', 'Each WireGuard tunnel: connected or not, server, data used, kill switch and when it last checked in with the server (Stale after 3 min). Under each tunnel, its last 7 days: uptime, average ping, packet loss, day vs evening ping and nightly speed; the steadiest tunnel is tagged MOST RELIABLE. “Past servers this week” (click to open) lists servers or providers you used earlier in the week. Each tunnel has an on/off switch, and clicking a tunnel opens its server list (servers saved in GL’s VPN page, grouped by provider) so you can switch it to another server; a server another tunnel is using can’t be picked. In access-point mode this becomes the Access Point card.'],
   ['VPN Health', 'A plain checklist for each WireGuard or OpenVPN tunnel, next to the VPN card: pings (Cloudflare and Quad9, every 10 s, each server shown separately), a domain lookup of example.com sent through the tunnel and a web page check through the tunnel (once a minute), the WireGuard handshake (for OpenVPN, which has none: when data last came back from its server), and drops in the last hour and 24 hours, with the time and length of the last one. A drop = 30 s or more with no pings AND no web page through the tunnel (or no handshake). When pings stop but web pages still load, it’s a “ping-only blip”: listed separately and ignored, so devices aren’t moved to another tunnel. The “Monitor 5 h” button watches every tunnel closely for 5 hours (pings to 3 servers every few seconds, plus a domain lookup and a web page through each tunnel) and sends one summary to Discord at the end; it counts down while running and can be stopped early (the summary is still sent). “Clear all VPN alerts” (bottom of the card) clears every VPN warning, moves devices back to their own tunnels and resets the drop history; tunnels are then re-checked from scratch. Turning a tunnel off, removing it or switching its server never sends an alert: a tunnel gets 2 minutes to reconnect after a change, and a new or changed tunnel starts with a clean history. Green ✓ = passing, orange ! = shaky, red ✗ = failing. The domain lookup is shown only; it doesn’t trigger alerts or failover. Hidden in access-point mode.'],
-  ['Guest Wi-Fi QR code', 'Wi-Fi card → “Guest on · QR code” (2.8.0): a QR code for your guest Wi-Fi, so visitors can point their phone camera at it to join. Made in your browser from GL’s own Wi-Fi settings when you open it; nothing is stored or sent anywhere. Privacy mode blurs it until you press Show code. Only shown when a guest network is turned on.'],
+  ['Protection', 'Settings → Protection (2.9.0, all optional, main router only): 1) Block known-bad addresses: daily free lists (Spamhaus DROP, FireHOL level 1; your own network’s addresses are removed) loaded into the router’s firewall, both ways, with an alert when a device here tries to reach one (a common sign of an infected device) and an Always-allow list. 2) Block countries: lists from ipdeny.com, incoming only (recommended) or both ways. 3) Hold new devices until you approve them: a device never seen before gets no internet until you press Approve on the “New device waiting” banner. Optional daily summary alert. Turning a switch off removes its rules completely.'],
+  ['Protection panel', 'Security card (2.9.0): when a protection is on, its own panel shows how big the lists are, which countries are blocked, blocks in the last 24 h / 7 days / 30 days, and connections in the last 24 hours with how many were blocked, then Inbound / Outbound tabs, each with its own Most blocked this week top 5 (each block counted once). If a device here tried a dangerous address the panel turns red: See what happened lists the device, address, country, kind of connection, how many times and when (with a link to the device); Clear turns the warning off until the next attempt, and Past blocked attempts keeps the list.'],
+  ['Router watch', 'Security card, under Protection (beta.4): watches the router itself and changes nothing. Changes to the router: every 5 minutes it compares the SSH keys, admin password (only a fingerprint), scheduled jobs, startup script, installed services, user accounts and open ports with what it saw before, and alerts if one changes (normal settings changes have their own “Settings changed” alert; a firmware or Router Home update starts fresh silently). Press That was me if it was you. Failed sign-ins: wrong passwords on the admin page and over SSH in the last 24 hours, with an alert after 3 wrong admin passwords from one address within 10 minutes. UPnP: which ports devices opened to the internet by themselves, with an alert for each new one. Devices skipping AdGuard: a device that uses its own DNS server, encrypted DNS or DNS over HTTPS (to well-known public services) instead of yours, so AdGuard’s blocking doesn’t apply to it (Dismiss hides one until it does it again; other GL.iNet routers and access points are skipped, their own checks ask public DNS on purpose). Settings → Protection → Watch the router switches it off; “Send DNS back to AdGuard” redirects other DNS servers to yours and refuses encrypted DNS (AdGuard then lists those lookups under the router; DNS over HTTPS can’t be redirected).'],
+  ['“Both ways” check', 'Settings → Protection (beta.4): when you switch countries to Both ways, or change the list while it’s on, Save first shows which devices have connections open into those countries right now (and warns if one is your DNS server) and whether a VPN server is in one of them; press Save again to go ahead. Once the new rules are loaded it checks that your DNS server still answers and the VPN tunnels are connected, and offers Incoming only if not.'],
+  ['Weekly report: Security', 'The weekly report (Settings → Alerts) has a Security section: blocked connections and the top country, new devices, router changes, failed sign-ins, UPnP ports and devices skipping AdGuard.'],
+  ['Connections', 'Connections card (2.9.0): press Show live connections to see which websites each device is talking to right now, with the country and the data used; pick a device to see only its connections. Website names come from your AdGuard’s recent lookups, countries from a free lookup list (Show countries, downloaded once). Anything on the known-bad list shows in red. Nothing is stored; it only runs while you watch.'],  ['Guest Wi-Fi QR code', 'Wi-Fi card → “Guest on · QR code” (2.8.0): a QR code for your guest Wi-Fi, so visitors can point their phone camera at it to join. Made in your browser from GL’s own Wi-Fi settings when you open it; nothing is stored or sent anywhere. Privacy mode blurs it until you press Show code. Only shown when a guest network is turned on.'],
   ['Access Point', 'Access points only: the main router’s address, internet latency, uplink and Wi-Fi clients.'],
   ['AdGuard Home', 'Whether ad blocking is on and which DNS server your devices use. With AdGuard on a NAS connected (the card’s Connection button) it shows live stats: protection, queries, % blocked, a 24-hour graph and top blocked domains.'],
   ['Clients', 'Every connected device. NEW = joined in the last 24 h, PAUSED = internet paused. The pause button cuts a device off immediately; click a device to rename, block or open its sheet.'],
@@ -1108,7 +1131,7 @@ var ABOUT = [
   ['VPN & DNS leak test', 'Its own box in the “Speed Test & Leak Test” card (main routers). “Run leak test” checks from the router, in about 30 seconds and without changing or interrupting anything, that: each tunnel hides your home address, devices on the VPN can only leave through a tunnel, the kill switch is armed, IPv6 can’t bypass the VPN, and DNS lookups (e.g. AdGuard’s own) go through the VPN. The DNS check also works with the VPN off: it names the company that actually answers your lookups (Quad9, Cloudflare, Google, OpenDNS… or your internet provider, which is flagged as a leak). The results fold into one line (“No leaks found · N checks passed”); click the arrow to see each check. If something fails, the list opens by itself.'],
   ['Automatic leak test (hourly)', 'Main routers run the full leak test by themselves every hour, quietly in the background. If a check fails you get a 🚨 “Possible VPN / DNS leak” alert naming what failed (a tunnel showing your home address, traffic able to skip the VPN, kill switch off, IPv6 bypass, DNS outside the tunnel or your internet provider answering lookups), and a ✅ message once it’s clear again. Both land in Recent events. Not run in access-point mode or while the internet is down.'],
   ['Hourly DNS check', 'Every hour the main router checks which DNS provider answers your devices’ lookups and shows it at the top of the leak-test box with a short history. You get a message if lookups ever go to your internet provider, or a provider you’ve never used before appears (AdGuard switching between its usual upstreams doesn’t count).'],
-  ['Ads Blocked by Device', 'Which devices AdGuard blocked the most (last 500 blocked lookups). Uses AdGuard on this router first (read by your browser with your existing login), otherwise AdGuard on a NAS. If AdGuard can’t tell devices apart, it shows the most-blocked sites instead. Needs AdGuard’s query log turned on.'],
+  ['Ads Blocked by Device', 'Part of the AdGuard Home card since 2.9.0. Which devices AdGuard blocked the most (last 500 blocked lookups). Uses AdGuard on this router first (read by your browser with your existing login), otherwise AdGuard on a NAS. If AdGuard can’t tell devices apart, it shows the most-blocked sites instead. Needs AdGuard’s query log turned on.'],
   ['Data This Month', 'Internet use for your billing month with a bar per day and an “on pace for” estimate. “Set a data cap” for your cap (or Unlimited) and billing start day; Discord warns at 80% and 100%. Main routers only.'],
   ['Speed History', 'Your speed tests over 60 days: one line for the internet and one per VPN tunnel. Switch between Download and Upload.'],
   ['Who’s Home', 'Hidden by default (Layout > Edit > Show). Shows who’s home and since when, based on their phone being connected (away after 10 minutes unseen). Optional Discord messages on arrive/leave.']]],
@@ -1125,7 +1148,7 @@ var ABOUT = [
   ['Settings', 'The Settings button opens one window with everything else, grouped: Privacy & look (privacy mode, look, colors, layout), Alerts & backups (Discord alerts, Auto-heal, NAS backup), Internet (cable modem, ISP report card) and Home (weather). The search box at the top filters it as you type (e.g. color, backup, xfinity); the page search bar finds settings too.'],
   ['Look', 'macOS or Android style, saved per browser. macOS: 9 accent colors. Android: 9 Material-You color themes. Both follow light/dark mode.'],
   ['Live wallpaper', 'Settings > Live wallpaper (on by default, saved per browser): the background colors of both looks slowly drift and blend, following your accent color or color theme. Off gives the still background. Turned off automatically if your device asks for reduced motion.'],
-  ['Layout', 'Edit: ◀ ▶ to move cards, S/M/L to resize, Hide/Show. Done to finish, Reset for the default. Saved per browser.'],
+  ['Layout', 'Edit: ◀ ▶ to move cards, S/M/L to resize, Hide/Show. Done to finish, Reset for the default. Saved per browser. A layout changed before 2.9.0 keeps its look; Reset gives the 2.9.0 default.'],
   ['Discord alerts', 'Paste a Discord webhook, pick which alerts you want, set the temperature limit and the high-ping limit (default 75 ms: alerts when the internet ping stays over it for 5 minutes, one all-clear after 10 calm minutes, at most one alert an hour if it keeps bouncing), nightly speed test time, weekly report day/time and the weekly Wi-Fi report. The repair switches are in Settings > Auto-heal. “Send test” checks it works. The search box at the top filters everything in the window as you type (e.g. “vpn”, “upload”, “weekly”); hidden rows keep their settings when you save.'],
   ['Auto-heal', 'Settings > Auto-heal (moved out of Discord alerts): the switches for every repair the router does by itself, grouped VPN / Internet, DNS & Wi-Fi / Last resort (see  to your NAS (FTP, FTPS, WebDAV or SCP), with how many to keep. The password is stored on the router only. After every backup a restore check downloads the newest copy back into the router’s memory, makes sure it’s complete and contains the router’s settings, then deletes the temporary copy (“Verify now” runs it any time).'],
   ['ISP report card', 'Monthly uptime and outages, average and slowest speeds and how often tests reached 80% of your plan. Set your plan speeds here; “Copy as text” for your ISP.'],
@@ -1210,19 +1233,21 @@ function skeleton(){
       /* owner's order (2026-11-13): Internet + Network Health side by side, Last 24 Hours right under them */
       win('net', 'Internet', {route:'internet', delay:60}) +
       win('hlt', 'Network Health', {ic:[['heart','red']], route:'internet', delay:80}) +
-      win('his', 'Last 24 Hours', {ic:[['clock','blue']], wide:true, cls:'hist', route:'overview', delay:100}) +
       win('upl', 'Wi-Fi Uplink', {cls:'uplw', route:'internet', delay:110}) +
       /* owner's order (2026-11-15): VPN Health next to VPN; Security next to AdGuard Home; Clients at the bottom */
       win('vpn', 'VPN', {route:'vpndashboard', delay:120}) +
       win('vhl', 'VPN Health', {cls:'vhw', route:'vpndashboard', delay:150}) +
-      win('sec', 'Security', {route:'firewallview', delay:180}) +
-      win('adg', 'AdGuard Home', {route:'adguardhome', delay:300}) +
+      /* owner (11-28): Security is wide (two columns: Protection on the left; vulnerabilities, router watch and checks on the right) */
+      win('sec', 'Security', {wide:true, route:'firewallview', delay:180}) +
+      win('adg', 'AdGuard Home', {wide:true, route:'adguardhome', delay:300}) +
+      /* default layout = the owner's Brume layout (2026-11-29): Last 24 Hours after AdGuard Home; AdGuard, Data, Clients and Top Devices medium (wide) */
+      win('his', 'Last 24 Hours', {ic:[['clock','blue']], wide:true, cls:'hist', route:'overview', delay:310}) +
       /* owner's order (2026-11-13): devices & usage, then speed, then router hardware last */
-      win('adb', 'Ads Blocked by Device', {ic:[['bars','teal']], delay:330}) +
-      win('dat', 'Data This Month', {ic:[['pie','purple']], delay:340}) +
+      win('dat', 'Data This Month', {ic:[['pie','purple']], wide:true, delay:340}) +
       /* owner (2026-11-15): Clients and Top Devices by Data side by side (both half width) */
-      win('cli', 'Clients', {ic:[['pc','green']], route:'clients', delay:350}) +
-      win('use', 'Top Devices by Data', {ic:[['trophy','orange']], route:'clients', delay:360}) +
+      win('cli', 'Clients', {ic:[['pc','green']], wide:true, route:'clients', delay:350}) +
+      win('use', 'Top Devices by Data', {ic:[['trophy','orange']], wide:true, route:'clients', delay:360}) +
+      win('conn', 'Connections', {ic:[['globe','indigo']], cls:'full', delay:370}) +
       win('spd', 'Speed Test &amp; Leak Test', {ic:[['speedo','blue'],['faucet','teal']], cls:'full', delay:380}) +
       win('sph', 'Speed History', {ic:[['chart','indigo']], wide:true, delay:390}) +
       win('wif', 'Wi-Fi', {cls:'full wifiw', route:'wireless', delay:400}) +
@@ -1252,6 +1277,7 @@ return {
       var st = document.createElement('style'); st.id = 'machome-style'; st.textContent = CSS; document.head.appendChild(st);
     }
     el.innerHTML = skeleton();
+    setTimeout(function(){ try { self.whatsNew(); } catch (e) {} }, 2500);
     if (this.phoneOn()) el.classList.add('mh-ph-on');   /* phone view (2026-11-18): remembered choice, else small screens */
     el.addEventListener('click', function(e){
       var rv = e.target.closest ? e.target.closest('[data-reveal]') : null;
@@ -1652,6 +1678,8 @@ return {
       rpc('machome', 'get_events').then(function(r){ if (m.alive && r){ m.evt = r; self.evtModalRefresh(); } });
       /* trackers (watch.lua): Tailscale key expiry, watched devices, cable modem */
       rpc('machome', 'get_watch').then(function(r){ if (m.alive && r){ m.watch = r; } });
+      /* 2.9.0 protection status (held devices for the banner, the Settings summary) */
+      rpc('machome', 'prot_status').then(function(r){ if (m.alive && r && r.ok) m.prot = r; }).catch(function(){});
       /* last leak-test result (cheap file read); the Speed Test card shows it */
       if ((!m.leakT || Date.now() - m.leakT > 300000) && !(m.leak && m.leak.running)){ m.leakT = Date.now(); rpc('machome', 'get_leaktest').then(function(r){ if (m.alive && r){ m.leak = r; if (self.q('spd')) self.set('spd', self.spdHtml()); } }); }
       /* once a minute: AdGuard on the NAS + hardware acceleration */
@@ -1768,6 +1796,16 @@ return {
                   unusual: ['unusual activity was found on the router (Security card)', 'Security: unusual activity'] };
       if (vu && vu.top && vu.top.reset){ vuBad = true; VUT.reset = ['a factory reset is recommended (Security card)', 'Security: reset advised']; vu = { worst: 'reset', problems: vu.problems || 1, top: vu.top }; }
       if (vuBad && VUT[vu.worst]) issues.push(VUT[vu.worst][0]);
+      /* Protection (2.9.0) joins the status line + chips (owner: page-wide status at a glance) */
+      var pr = m.prot && m.prot.ok && !m.prot.ap ? m.prot : null, prTried = !!(pr && (pr.out_new || 0) > 0), prHeld = (pr && pr.quar && pr.quar.held) || [];
+      if (prTried) issues.push('a device tried to reach a dangerous address (Security card)');
+      if (prHeld.length) issues.push(prHeld.length + ' new device' + (prHeld.length > 1 ? 's are' : ' is') + ' waiting for your OK (Security card)');
+      /* block lists that stopped updating (owner): known-bad daily, countries weekly */
+      var nowS = Date.now() / 1000, prOld = !!(pr && ((pr.ti && pr.ti.on && pr.ti.t && nowS - pr.ti.t > 2 * 86400) || (pr.geo && pr.geo.on && pr.geo.t && nowS - pr.geo.t > 9 * 86400)));
+      if (prOld) issues.push('the protection block lists haven’t updated in days (Settings → Protection → Update lists now)');
+      /* beta.3 router watch: something changed on the router itself that the owner hasn't marked as theirs */
+      var gw = m.prot && m.prot.guard, gwNew = !!(gw && gw.ok && gw.on && (gw.unseen || 0) > 0);
+      if (gwNew) issues.push('something changed on the router itself (Security card → Router watch)');
       this.set('summary', esc((board.model || 'GL.iNet router') + ' · ' + (issues.length ? 'Heads up: ' + issues.join(', ') + '.' : 'Everything is running smoothly.')));
       var chips = [
         ['internet', wanUp ? 'var(--mh-green)' : 'var(--mh-red)', 'Internet ' + (wanUp ? 'online' : 'offline')],
@@ -1795,6 +1833,10 @@ return {
       else if (ts) chips.push(['tailscaleview', !ts.enabled ? 'var(--mh-text3)' : ts.up ? 'var(--mh-green)' : 'var(--mh-orange)',
         !ts.enabled ? 'Tailscale off' : ts.up ? 'Tailscale on' : 'Tailscale connecting']);
       var bh = this.backupHealth(m.nasB); if (bh) chips.push(['#nasbak', bh[0], bh[1]]);
+      if (pr && ((pr.ti && pr.ti.on) || (pr.geo && pr.geo.on))){ var ph = (pr.stats && pr.stats.h24) || {};
+        chips.push(['#gosec', prTried ? 'var(--mh-red)' : '#5856d6', prTried ? 'Device tried a dangerous address' : Number((ph.ti_in || 0) + (ph.ti_out || 0) + (ph.geo_in || 0) + (ph.geo_out || 0)).toLocaleString() + ' blocked in 24 h']); }
+      if (prOld) chips.push(['#gosec', 'var(--mh-orange)', 'Protection lists out of date']);
+      if (gwNew) chips.push(['#gosec', 'var(--mh-red)', 'Router changed']);
       if (newDevs.length) chips.push(['clients', 'var(--mh-orange)', newDevs.length + ' new device' + (newDevs.length > 1 ? 's' : '')]);
       /* "#action" chips open a Home-tab window instead of a GL page */
       /* short labels, used only when the row still doesn't fit on one line at the smallest size */
@@ -1809,6 +1851,9 @@ return {
         if ((x = /^Tailscale (on|off|connecting)$/.exec(t))) return 'TS ' + x[1];
         if (t === 'Backups healthy') return 'Backups OK';
         if ((x = /^(\d+) new devices?$/.exec(t))) return x[1] + ' new';
+        if ((x = /^([\d,.]+) blocked in 24 h$/.exec(t))) return x[1] + ' blocked';
+        if (t === 'Device tried a dangerous address') return 'Bad address tried';
+        if (t === 'Protection lists out of date') return 'Lists out of date';
         return t; };
       this.set('chips', chips.map(function(c){ return '<span class="mh-chip" ' + (c[0].charAt(0) === '#' ? 'data-act="' + c[0].slice(1) + '"' : 'data-route="' + c[0] + '"') + ' title="' + esc(c[2]) + '"><i style="background:' + c[1] + '"></i><span class="t" data-f="' + esc(c[2]) + '" data-s="' + esc(shortOf(c[2])) + '">' + esc(c[2]) + '</span></span>'; }).join(''));
       this.fitChips();
@@ -1963,8 +2008,8 @@ return {
         '<div class="mh-kv">' + kv('Service', m.adg ? '<span class="mh-pill ' + (adgOn ? 'ok' : 'off') + '">' + (adgOn ? 'Running' : 'Disabled') + '</span>' : null, true) +
         (adgOn ? kv('Handles LAN DNS', '<span class="mh-pill ' + (m.adg.dns_enabled ? 'ok' : 'off') + '">' + (m.adg.dns_enabled ? 'Yes' : 'No') + '</span>', true)
                : kv('DNS server', this.clientDns()) + (s.lan_dns && s.lan_dns.length ? kv('Assigned via', 'DHCP to all clients') + kv('Router upstream', this.dnsText()) : '')) + '</div>' +
-        (adgOn ? '<button class="mh-btn" data-route="adguardhome">AdGuard settings</button><a class="mh-btn sec" href="http://' + esc(lanIp) + ':3000" target="_blank" rel="noopener">Open dashboard ↗</a>'
-               : '<button class="mh-btn" data-act="nasadg">Connect AdGuard on my NAS</button><button class="mh-btn sec" data-route="adguardhome">Router AdGuard</button>'));
+        this.adbSection() + '<div class="mh-adgbtns">' + (adgOn ? '<button class="mh-btn" data-route="adguardhome">AdGuard settings</button><a class="mh-btn sec" href="http://' + esc(lanIp) + ':3000" target="_blank" rel="noopener">Open dashboard ↗</a>'
+               : '<button class="mh-btn" data-act="nasadg">Connect AdGuard on my NAS</button><button class="mh-btn sec" data-route="adguardhome">Router AdGuard</button>') + '</div>');
 
       /* clients window */
       var arr = this.clientsArr();
@@ -2019,6 +2064,7 @@ return {
       this.set('his', this.histHtml());
       if (m.ccOpen) this.set('cc', this.ccHtml());
       if (m.st) this.set('spd', this.spdHtml());
+      this.set('conn', this.connHtml());
     },
 
     /* ---------- new cards ---------- */
@@ -2200,6 +2246,10 @@ return {
       var lab = function(via){ var v = byIf[via]; if (!v) return via; var p = prov[String(v.group_id)]; return v.name + (p ? ' (' + p + ')' : ''); };
       var pl = L.pl || {}, l10 = function(k){ var a = pl[k]; if (!a || !a.length) return null; var t = 0; a.forEach(function(v){ t += v; }); return t / a.length; };
 
+      /* 2.9.0: new devices held until approved (Settings → Protection) */
+      var hl = (m.prot && m.prot.quar && m.prot.quar.held) || [];
+      if (hl.length) add({ id: 'protheld', lvl: 'warn', icon: 'lock', title: hl.length === 1 ? 'New device waiting for approval: ' + (m.priv ? 'a device' : (hl[0].name || hl[0].mac)) : hl.length + ' new devices waiting for approval',
+        detail: 'Joined your network for the first time and has no internet until you approve it (you turned this on in Settings → Protection).', since: hl[0].t, act: 'protheld', rl: 'Review' });
       if (inc.wan_since) add({ id: 'wan', lvl: 'crit', icon: 'globe', title: 'Internet is down',
         detail: 'The router can’t reach the internet. Check the modem and the WAN cable.', since: inc.wan_since, route: 'internet', rl: 'Open Internet' });
       /* auto-heal modem restart (opt-in): the on-page warning before it acts, with Cancel (watch.lua mrs_tick) */
@@ -2550,7 +2600,7 @@ return {
         self.mh.alerts = a;
         var T = [['vpn','VPN tunnel down or stale'],['wan','Internet outage (sent when it’s back)'],['ping','High internet ping (over your limit for 5 min; at most 1 alert an hour if it keeps bouncing)'],['dns','DNS server not responding'],['newdev','New device joins'],
                  ['security','Security check changes'],['temp','Router running hot'],['firmware','New firmware + upgrade checklist'],['upgrade','After an upgrade: what broke'],['speed','Nightly speed test results'],
-                 ['login','Admin sign-ins (web + SSH) and failed SSH attempts'],['weekly','Weekly summary report'],['backup','NAS backup failures'],['health','Router health: auto-reboot, stuck services, clock, storage/memory, cable speed'],['config','Router settings changed'],['isp','Internet slower than your plan 3 nights in a row'],['wifi','Weekly Wi-Fi channel report'],['schedule','Device schedules (paused / back online)'],['presence','Who’s home (arrive / leave)'],['data','Data cap (80% and 100%)'],['upload','Unusual upload from a device (possible hacked device or runaway backup)'],['devwatch','Watched device goes offline / comes back (pick devices in their device sheet)'],['monthly','Monthly summary (1st of the month)'],['adspike','Unusual blocking for one device (needs “Watch for unusual blocking” below)'],['rhupdate','New Router Home version on GitHub (checked once a day; never installs by itself)'],['vuln','Known vulnerability found (GL.iNet notices + NVD; signs of infection, exposed settings, firmware updates)']];
+                 ['login','Admin sign-ins (web + SSH) and failed SSH attempts'],['weekly','Weekly summary report'],['backup','NAS backup failures'],['health','Router health: auto-reboot, stuck services, clock, storage/memory, cable speed'],['config','Router settings changed'],['isp','Internet slower than your plan 3 nights in a row'],['wifi','Weekly Wi-Fi channel report'],['schedule','Device schedules (paused / back online)'],['presence','Who’s home (arrive / leave)'],['data','Data cap (80% and 100%)'],['upload','Unusual upload from a device (possible hacked device or runaway backup)'],['devwatch','Watched device goes offline / comes back (pick devices in their device sheet)'],['monthly','Monthly summary (1st of the month)'],['adspike','Unusual blocking for one device (needs “Watch for unusual blocking” below)'],['rhupdate','New Router Home version on GitHub (checked once a day; never installs by itself)'],['vuln','Known vulnerability found (GL.iNet notices + NVD; signs of infection, exposed settings, firmware updates)'],['protect','Protection: a device tried to reach a known-bad address, a new device is waiting for approval, daily blocked-traffic summary (Settings → Protection)']];
         var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
         var dayOpts = days.map(function(d, i){ return '<option value="' + i + '"' + (i === a.weekly_day ? ' selected' : '') + '>' + d + '</option>'; }).join('');
         var whours = ''; for (var wh = 0; wh < 24; wh++) whours += '<option value="' + wh + '"' + (wh === a.weekly_hour ? ' selected' : '') + '>' + ((wh % 12) || 12) + ':00 ' + (wh < 12 ? 'AM' : 'PM') + '</option>';
@@ -3282,9 +3332,8 @@ return {
         : vu.worst === 'ok' ? 'Checked ' + vmodel + (vu.fw ? ' on firmware ' + vu.fw : '') + ' against ' + (vu.n_gl || 0) + ' GL.iNet notice' + (vu.n_gl === 1 ? '' : 's') + ' and ' + (vu.n_nvd || 0) + ' published CVE' + (vu.n_nvd === 1 ? '' : 's') + ' for this model.'
         : vu.worst === 'notice' ? (vtop ? '“' + vtop.title + '”: not checked on this router yet.' : 'Not checked on this router yet.')
         : vtop ? (vtop.found || vtop.title) : '';
-      var vbtn = function(act, label, solid){ return '<button data-act="' + act + '" style="border:0;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;' +
-        (solid ? 'background:' + vs[0] + ';color:#fff' : 'background:rgba(127,127,127,.16);color:inherit') + '">' + label + '</button>'; };
-      var vtile = '<div data-act="vuln" style="cursor:pointer;display:flex;gap:12px;align-items:flex-start;margin:10px 0 12px;padding:12px 14px;border-radius:14px;background:' + vs[1] + ';box-shadow:inset 4px 0 0 ' + vs[0] + '">' +
+      var vbtn = function(act, label, solid){ return '<button class="mh-btn sm' + (solid ? '' : ' sec') + '" data-act="' + act + '"' + (solid ? ' style="background:' + vs[0] + '"' : '') + '>' + label + '</button>'; };
+      var vtile = '<div data-act="vuln" style="cursor:pointer;display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:' + vs[1] + ';box-shadow:inset 4px 0 0 ' + vs[0] + '">' +
         '<div style="flex:none;width:40px;height:40px;border-radius:11px;background:' + vs[0] + ';display:grid;place-items:center">' +
           svg(vs[3]).replace('<svg ', '<svg style="width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" ') + '</div>' +
         '<div style="flex:1;min-width:0"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:' + vs[0] + '">Known vulnerabilities</div>' +
@@ -3302,9 +3351,12 @@ return {
           (al.enabled && al.configured ? 'On' + (al.sent ? ' · ' + al.sent + ' sent' : '') + (al.queued ? ' · ' + al.queued + ' queued' : '') : al.configured ? 'Paused' : 'Not set up') + ' ›</small></div>';
       var ckRow = function(c){ return '<div class="mh-ck"><i style="background:' + (c.ok ? 'var(--mh-green)' : 'var(--mh-orange)') + '">' + (c.ok ? '✓' : '!') + '</i><b>' + esc(c.label) + '</b><small>' + esc(c.detail) + '</small></div>'; };
       /* order: real failures, then recommendations, then passing checks */
-      return h + vtile + '<div class="mh-rows mh-scroll">' + bad.map(ckRow).join('') + recHtml +
-        (recHtml ? '<div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mh-text3);margin:10px 2px 4px">Checks</div>' : '') +
-        list.filter(function(c){ return c.ok; }).map(ckRow).join('') + extra + '</div>';
+      /* passed checks fold into one row (owner: collapsible checklist) */
+      var pass = list.filter(function(c){ return c.ok; }), open = this.ckOpen || !pass.length;
+      /* two columns (owner): Protection on the left; without it, Known vulnerabilities moves there */
+      var prot = this.protRows();
+      return h + '<div class="mh-secgrid"><div>' + (prot || vtile) + '</div><div>' + (prot ? vtile : '') + this.guardRows() + '<div class="mh-rows mh-scroll">' + bad.map(ckRow).join('') + recHtml + extra +
+        (pass.length ? '<div class="mh-ck click mh-cktog" data-act="cktog" style="cursor:pointer"><i style="background:var(--mh-green)">✓</i><b>' + pass.length + ' check' + (pass.length > 1 ? 's' : '') + ' passed</b><small>' + (open ? 'Hide ▴' : 'Show ▾') + '</small></div>' + (open ? pass.map(ckRow).join('') : '') : '') + '</div></div></div>';
     },
     histHtml: function(){
       var h = this.mh.hist;
@@ -3377,6 +3429,8 @@ return {
           row('Alerts', m.alerts ? (m.alerts.enabled && (m.alerts.has_any || m.alerts.has_webhook) ? 'On · what to send and when' : (m.alerts.has_any || m.alerts.has_webhook) ? 'Paused' : 'Set up a notification provider first') : '…', go('alerts')) +
           row('Auto-heal', esc(this.healSummary() || 'Problems the router fixes by itself'), go('autoheal')) +
           row('NAS backup', m.nasB ? (m.nasB.configured ? (m.nasB.enabled ? 'On' + (m.nasB.last_ok ? ' · last ' + ago(Math.floor(Date.now() / 1000) - m.nasB.last_ok) : '') : 'Paused') : 'Not set up') : '…', go('nasbak')) + '</div>' +
+        /* 2.9.0: known-bad addresses, country blocking, hold new devices (protect.lua) */
+        '<div class="mh-ccg"><h4>Protection</h4>' + row('Protection', esc(this.protSummary()), go('protect')) + '</div>' +
         '<div class="mh-ccg"><h4>Internet</h4>' +
           (this.isAP() ? '' : row('Cable modem', m.watch && m.watch.modem_set ? esc(this.modemText(true) || 'Connected · reading…') : 'Not set up', go('modem'))) +
           row('ISP report card', 'Monthly uptime + speeds vs your plan', go('isp', 'Open')) + '</div>' +
@@ -3431,6 +3485,16 @@ return {
     act: function(name, arg){
       if (name === 'cc'){ if (this.mh.ccOpen) this.closeCC(); else this.openCC(); return; }
       if (name === 'guestqr') return this.guestQr(arg);
+      if (name === 'protect') return this.openProtection();
+      if (name === 'protheld') return this.openHeld();
+      if (name === 'protout') return this.openOut(arg);
+      if (name === 'protallow') return this.allowAddr(arg);
+      if (name === 'protclear') return this.clearOut();
+      if (name === 'cktog'){ this.ckOpen = !this.ckOpen; return this.paint(); }
+      if (name === 'prottab'){ this.protTab = arg === 'out' ? 'out' : 'in'; return this.paint(); }
+      if (name === 'guardack') return this.guardAck();
+      if (name === 'dnsdismiss') return this.dnsDismiss(arg);
+      if (name === 'conn') return this.connAct(arg);
       if (name === 'dev') return this.openDevice(arg);
       if (name === 'vpn') return this.doVpn(Number(arg));
       if (name === 'vpnsrv') return this.openVpnServer(arg);
@@ -3598,9 +3662,9 @@ return {
       var m = this.mh, host = m.priv ? 'your NAS' : a.host;
       var head = '<div class="mh-nasb">' + svg('server') + '<span>Running on your NAS' + (m.priv ? '' : ' · <b>' + esc(a.host) + '</b>') + '</span></div>';
       if (!a.ok) return head + '<div class="mh-big"><div class="mh-ico" style="background:' + GRAD.orange + '">' + svg('shield') + '</div><div><h3>Can’t reach AdGuard</h3><p>' + esc(a.err || '') + '</p></div></div>' +
-        '<button class="mh-btn" data-act="nasadg">Connection settings</button>';
+        '<div class="mh-adgbtns"><button class="mh-btn" data-act="nasadg">Connection settings</button></div>';
       var pct = a.queries > 0 ? (a.blocked * 100 / a.queries) : 0;
-      var n = function(v){ return v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'k' : String(v); };
+      var n = function(v){ return v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'k' : Number(v || 0).toLocaleString(); };
       var spark = '';
       var ser = a.series || [];
       if (ser.length > 1){
@@ -3610,12 +3674,13 @@ return {
         spark = '<svg class="mh-nspark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="' + pts + '" fill="none" stroke="var(--mh-teal,#30b0a0)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>' +
           (bl ? '<polyline points="' + bl + '" fill="none" stroke="var(--mh-red)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' : '') + '</svg>';
       }
-      var top = (a.top_blocked || []).slice(0, 3).map(function(t){ return '<div><span>' + esc(m.priv ? 'hidden' : t.name) + '</span><b>' + n(t.count) + '</b></div>'; }).join('');
+      var top = (a.top_blocked || []).slice(0, 5).map(function(t){ return '<div><span>' + esc(m.priv ? 'hidden' : t.name) + '</span><b>' + n(t.count) + '</b></div>'; }).join('');
       return head +
         '<div class="mh-big"><div class="mh-ico" style="background:' + (a.protection ? GRAD.teal : GRAD.orange) + '">' + svg('shield') + '</div><div><h3>' + (a.protection ? 'Protection on' : 'Protection paused') + '</h3><p>' +
           esc(n(a.queries) + ' queries · ' + pct.toFixed(1) + '% blocked' + (a.avg_ms != null ? ' · ' + a.avg_ms + ' ms avg' : '')) + '</p></div></div>' + spark +
         (top ? '<div class="mh-sec">Top blocked · last 24 h</div><div class="mh-ntop">' + top + '</div>' : '') +
-        '<a class="mh-btn" href="' + esc(a.url) + '" target="_blank" rel="noopener">Open AdGuard on ' + esc(host) + ' ↗</a><button class="mh-btn sec" data-act="nasadg">Connection</button>';
+        /* 2.9.0: ads by device above the buttons; the buttons share one row pinned to the bottom (owner: blank gaps) */
+        this.adbSection() + '<div class="mh-adgbtns"><a class="mh-btn" href="' + esc(a.url) + '" target="_blank" rel="noopener">Open AdGuard on ' + esc(host) + ' ↗</a><button class="mh-btn sec" data-act="nasadg">Connection</button></div>';
     },
     openNasAdg: function(){
       var self = this, a = this.mh.nasAdg || {}, dns = this.clientDns() || '192.168.8.210';
@@ -4654,6 +4719,14 @@ return {
       /* layout v8 (one-time, 2026-11-15): Clients + Top Devices by Data side by side: drop any saved size for the two */
       if (!(L.v >= 8)){ delete L.size.cli; delete L.size.use;
         L.v = 8; try { localStorage.setItem('machome-layout', JSON.stringify(L)); } catch (e) {} }
+      /* layout v9 (one-time, 2026-11-29, 2.9.0): the default became the owner's Brume layout (Last 24 Hours after AdGuard Home;
+         AdGuard, Data, Clients, Top Devices medium). A browser that already customised its layout keeps exactly what it had:
+         it gets the old default order and the old sizes written in. Untouched (default) layouts just follow the new default. */
+      if (!(L.v >= 9)){ var hk9 = Object.keys(L.hidden).filter(function(k){ return !(k === 'home' && L.hidden[k] === true); });
+        if (L.order || Object.keys(L.size).length || hk9.length || L.hidden.home !== true){   /* Who's Home shown = customised too */
+          if (!L.order) L.order = ['sys', 'net', 'hlt', 'his', 'upl', 'vpn', 'vhl', 'sec', 'adg', 'dat', 'cli', 'use', 'conn', 'spd', 'sph', 'wif', 'sen', 'svc', 'home', 'tk'];
+          ['adg', 'dat', 'cli', 'use'].forEach(function(k){ if (!L.size[k]) L.size[k] = 'n'; }); }
+        L.v = 9; try { localStorage.setItem('machome-layout', JSON.stringify(L)); } catch (e) {} }
       return L; },
     laySet: function(L){ try { localStorage.setItem('machome-layout', JSON.stringify(L)); } catch (e) {} this.layApply(); },
     layCards: function(){ var g = this.$el.querySelector('.mh-grid'); return g ? Array.prototype.filter.call(g.children, function(x){ return x.getAttribute && x.getAttribute('data-card'); }) : []; },
@@ -5453,23 +5526,35 @@ return {
           if (m.alive) self.lifePaint();
         });
     },
+    /* 2.9.0 (owner): "Ads blocked by device" lives inside the AdGuard Home card now (its own card looked empty next to
+       the bigger Security card). adbPaint() fills .mh-adbsec; paint() keeps the last content in m.adbHtml. */
+    adbSection: function(){
+      var m = this.mh;
+      return '<div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(127,127,127,.18)">' +
+        '<div class="mh-sec" style="margin:0 0 6px">' + esc(m.adbTitle || 'Ads blocked by device') + '</div>' +
+        '<div class="mh-adbsec">' + (m.adbHtml || '<p class="mh-empty" style="margin:0">Loading…</p>') + '</div></div>';
+    },
+    adbSet: function(h, title){
+      var m = this.mh; m.adbHtml = h; m.adbTitle = title || 'Ads blocked by device';
+      var b = this.$el && this.$el.querySelector('.mh-adbsec'); if (b) b.innerHTML = h;
+    },
     adbPaint: function(){
-      var m = this.mh, r = m.adb; if (!this.q('adb') || !r) return;
-      if (!r.ok){ this.set('adb', '<p class="mh-empty" style="margin:0">' + esc(r.err || 'Not available') + '</p>'); return; }
+      var m = this.mh, r = m.adb; if (!r) return;
+      if (!r.ok){ this.adbSet('<p class="mh-empty" style="margin:0">' + esc(r.err || 'Not available') + '</p>'); return; }
       if (r.local && !r.perDevice){
         /* lookups reach this router's AdGuard through the router's own DNS, so every device looks like the router:
            show the most-blocked sites instead (domains are shown even in privacy mode: they aren't personal IDs) */
         var dm = (r.domains[0] && r.domains[0].n) || 1;
-        var hd = (r.domains || []).map(function(x){ return '<div><span>' + esc(x.d) + '</span><b>' + x.n + '</b><i style="width:' + (x.n / dm * 100).toFixed(0) + '%"></i></div>'; }).join('');
-        this.set('adb', '<div class="mh-adb">' + (hd || '<p class="mh-empty">Nothing blocked recently.</p>') + '</div><small style="color:var(--mh-text2)">Most-blocked sites from this router’s AdGuard (last ' + (r.total || 0) +
-          ' blocked lookups). AdGuard here sees every lookup as coming from the router, so it can’t split them by device.</small>');
+        var hd = (r.domains || []).map(function(x){ return '<div><span>' + esc(x.d) + '</span><b>' + Number(x.n || 0).toLocaleString() + '</b><i style="width:' + (x.n / dm * 100).toFixed(0) + '%"></i></div>'; }).join('');
+        this.adbSet('<div class="mh-adb">' + (hd || '<p class="mh-empty">Nothing blocked recently.</p>') + '</div><small style="color:var(--mh-text2)">Most-blocked sites from this router’s AdGuard (last ' + (r.total || 0) +
+          ' blocked lookups). AdGuard here sees every lookup as coming from the router, so it can’t split them by device.</small>', 'Most-blocked sites');
         return;
       }
       var byip = {}; (this.clientsArr() || []).forEach(function(c){ if (c.ip) byip[c.ip] = c; });
       var self = this, mx = (r.list[0] && r.list[0].n) || 1;
       var h = r.list.map(function(x, i){ var c = byip[x.ip]; var nm = c ? self.devName(c, i) : (m.priv ? 'Device ' + (i + 1) : x.ip);
-        return '<div><span>' + esc(nm) + '</span><b>' + x.n + '</b><i style="width:' + (x.n / mx * 100).toFixed(0) + '%"></i></div>'; }).join('');
-      this.set('adb', '<div class="mh-adb">' + (h || '<p class="mh-empty">Nothing blocked recently.</p>') + '</div><small style="color:var(--mh-text2)">From ' + (r.local ? 'this router’s AdGuard' : 'AdGuard') + '’s last ' + (r.total || 0) + ' blocked lookups.</small>');
+        return '<div><span>' + esc(nm) + '</span><b>' + Number(x.n || 0).toLocaleString() + '</b><i style="width:' + (x.n / mx * 100).toFixed(0) + '%"></i></div>'; }).join('');
+      this.adbSet('<div class="mh-adb">' + (h || '<p class="mh-empty">Nothing blocked recently.</p>') + '</div><small style="color:var(--mh-text2)">From ' + (r.local ? 'this router’s AdGuard' : 'AdGuard') + '’s last ' + (r.total || 0) + ' blocked lookups.</small>');
     },
     /* ---- Wake-on-LAN (Control Center rows) */
     wakeCC: function(){
@@ -5701,6 +5786,446 @@ return {
         };
         setTimeout(poll, 4000);
       }).catch(function(e){ done(false, 'The router refused: ' + ((e && e.message) || 'error') + '.'); });
+    },
+    /* ---- 2.9.0 Protection (owner's picks from the Firewalla comparison): Settings → Protection. Data: rpc prot_status
+       (protect.lua). Known-bad addresses, country blocking, hold new devices; all opt-in, main router only. */
+    /* 2.9.0 (owner): the protections that are on, as their own panel in the Security card (right under Known
+       vulnerabilities, not in the scrolling list), in plain words, with what was blocked over 24 hours, 7 days and
+       30 days. Data: m.prot (rpc prot_status, refreshed in slow()). Click → Settings → Protection. */
+    protRows: function(){
+      var m = this.mh, p = m.prot;
+      if (!p || !p.ok || p.ap || !((p.ti && p.ti.on) || (p.geo && p.geo.on) || (p.quar && p.quar.on))) return '';
+      var S = p.stats || {}, h24 = S.h24 || {}, d7 = S.d7 || {}, d30 = S.d30 || {};
+      var n = function(v){ return Number(v || 0).toLocaleString(); };
+      var flag = function(cc){ var A = 0x1F1E6, c = String(cc).toUpperCase(); return c.length === 2 ? String.fromCodePoint(A + c.charCodeAt(0) - 65, A + c.charCodeAt(1) - 65) : c; };
+      var tried = p.out_new != null ? p.out_new > 0 : (h24.ti_out || 0) > 0, held = (p.quar && p.quar.held) || [];
+      var col = tried ? ['#ff3b30', 'rgba(255,59,48,.12)'] : held.length ? ['#ff9500', 'rgba(255,149,0,.12)'] : ['#5856d6', 'rgba(88,86,214,.10)'];
+      var title = tried ? 'A device tried to reach a dangerous address' : held.length ? (held.length === 1 ? 'A new device is waiting for your OK' : held.length + ' new devices are waiting for your OK') : 'Protection is on';
+      var cap = function(t){ return '<div class="mh-sec">' + t + '</div>'; };
+      var td = 'style="text-align:right;padding:3px 0 3px 10px;white-space:nowrap"';
+      var table = function(rows){
+        return '<table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr style="font-size:10.5px;color:var(--mh-text3)"><td></td><td ' + td + '>Last 24 h</td><td ' + td + '>7 days</td><td ' + td + '>30 days</td></tr>' +
+          rows.map(function(r){ var hot = r[2] && tried && (h24[r[1]] || 0) > 0;
+            return '<tr style="border-top:1px solid rgba(127,127,127,.15)' + (hot ? ';color:#ff3b30;font-weight:600' : '') + '"><td style="padding:3px 0">' + r[0] + '</td><td ' + td + '><b>' + n(h24[r[1]]) + '</b></td><td ' + td + '>' + n(d7[r[1]]) + '</td><td ' + td + '>' + n(d30[r[1]]) + '</td></tr>'; }).join('') + '</table>';
+      };
+      /* top 5 this week (2.9.0, owner): from the router's per-entry counters, summed over 7 days */
+      var T = S.top || {};
+      /* split by direction (owner): one list for "your devices tried to reach", one for "tried to reach you" */
+      var top5 = function(list, label, title, allow){
+        if (!list || !list.length) return '<div class="mh-empty">Nothing blocked here yet this week.</div>';
+        var mx = list[0].n || 1;
+        return '<div class="mh-sec" style="margin:8px 0 2px">' + title + ' this week</div>' + list.map(function(e, i){
+          return '<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;padding:2px 0"><span style="width:14px;color:var(--mh-text3)">' + (i + 1) + '</span>' +
+            '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + label(e) + '</span>' +
+            '<span style="flex:none;width:60px;height:5px;border-radius:3px;background:rgba(127,127,127,.18);overflow:hidden"><span style="display:block;height:100%;width:' + Math.max(4, Math.round(e.n / mx * 100)) + '%;background:' + col[0] + '"></span></span>' +
+            '<b style="flex:none;min-width:48px;text-align:right">' + n(e.n) + '</b>' + (allow && !m.priv && /^[\d.]+$/.test(e.range || '') ? '<button data-act="protallow" data-arg="' + esc(e.range) + '" title="Stop blocking this address" style="flex:none;border:0;background:none;color:var(--mh-blue);font-size:11.5px;font-weight:600;cursor:pointer;padding:0 0 0 4px">Allow</button>' : '') + '</div>'; }).join('');
+      };
+      var tiLabel = function(e){ return (e.cc ? '<b>' + esc(ccName(e.cc)) + '</b> · ' : '') + esc(m.priv ? 'address hidden' : e.range); };
+      var geoLabel = function(e){ return '<b>' + esc(e.cc && e.cc !== '?' ? ccName(e.cc) : 'Unknown country') + '</b>'; };
+      var body = '', tiOn = p.ti && p.ti.on, geoOn = p.geo && p.geo.on, both = geoOn && p.geo.dir === 'both';
+      /* Firewalla-style summary (owner): new connections in the last 24 h and how many were blocked */
+      var blk24 = (tiOn ? (h24.ti_in || 0) + (h24.ti_out || 0) : 0) + (geoOn ? (h24.geo_in || 0) + (h24.geo_out || 0) : 0);
+      if (tiOn || geoOn){
+        var tile = 'flex:1;min-width:0;padding:9px 12px;border-radius:11px;background:rgba(127,127,127,.10)';
+        var lbl = 'font-size:11.5px;color:var(--mh-text3)', big = 'font-size:20px;font-weight:700;margin-top:1px';
+        var all = h24.all_new != null ? (h24.all_new || 0) + blk24 : null, pct = all ? blk24 / all * 100 : 0;
+        var R = 15, C = 2 * Math.PI * R, ring = all ? '<svg viewBox="0 0 40 40" style="flex:none;width:44px;height:44px"><circle cx="20" cy="20" r="' + R + '" fill="none" stroke="rgba(127,127,127,.18)" stroke-width="5"/>' +
+          '<circle cx="20" cy="20" r="' + R + '" fill="none" stroke="' + col[0] + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (Math.max(pct, blk24 ? 1 : 0) / 100 * C).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 20 20)"/>' +
+          '<text x="20" y="23.5" text-anchor="middle" style="font-size:9.5px;font-weight:700;fill:currentColor">' + (pct > 0 && pct < 0.1 ? '<0.1' : pct.toFixed(pct < 10 ? 1 : 0)) + '%</text></svg>' : '';
+        body += '<div style="display:flex;gap:8px;margin-top:10px">' +
+          (all != null ? '<div style="' + tile + '"><div style="' + lbl + '">Connections in last 24 hours</div><div style="' + big + '">' + n(all) + '</div></div>' : '') +
+          '<div style="' + tile + ';display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><div style="' + lbl + '">Blocked</div><div style="' + big + ';color:' + col[0] + '">' + n(blk24) + '</div></div>' + ring + '</div></div>';
+        /* Inbound / Outbound tabs (owner): one direction at a time */
+        var inN = (tiOn ? h24.ti_in || 0 : 0) + (geoOn ? h24.geo_in || 0 : 0), outN = (tiOn ? h24.ti_out || 0 : 0) + (both ? h24.geo_out || 0 : 0);
+        var tab = this.protTab || (tried ? 'out' : 'in');
+        var tb = function(k, t, c){ var on = tab === k;
+          return '<button data-act="prottab" data-arg="' + k + '" style="flex:1;border:0;border-radius:8px;padding:6px 8px;font-size:12.5px;font-weight:600;cursor:pointer;' + (on ? 'background:' + col[0] + ';color:#fff' : 'background:transparent;color:inherit') + '">' + t +
+            ' <span style="font-weight:500;opacity:.8">· ' + n(c) + ' in 24 h</span>' + (k === 'out' && tried && !on ? ' <span style="color:#ff3b30">●</span>' : '') + '</button>'; };
+        var tabsHtml = '<div style="display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:10px;background:rgba(127,127,127,.14)">' + tb('in', 'Inbound', inN) + tb('out', 'Outbound', outN) + '</div>' +
+          '<div style="font-size:11.5px;color:var(--mh-text3);margin-top:6px">' + (tab === 'in' ? 'Connections from the internet to your network that were stopped.' : 'Connections from your devices out to the internet that were stopped.') + '</div>';
+        var a = Number(p.ti && p.ti.addrs || 0);
+        var tiDesc = !tiOn ? '' : '<div style="font-size:12px;color:var(--mh-text2);margin-top:8px"><b style="color:var(--mh-text)">Dangerous addresses:</b> ' + (p.ti.n ? 'blocking <b style="color:var(--mh-text)">' + (a >= 1e6 ? (a / 1e6).toFixed(1) + ' million' : n(a || p.ti.n)) + '</b> addresses known for malware, scams and hacking' + (p.ti.t ? ' (updated ' + ago(Math.floor(Date.now() / 1000) - p.ti.t) + ')' : '') + '.'
+                   : p.busy ? 'Downloading the list of dangerous addresses…' : 'The list of dangerous addresses hasn’t downloaded yet.') + '</div>';
+        var cc = geoOn ? p.geo.cc || [] : [];
+        var geoDesc = !geoOn ? '' : '<div style="font-size:12px;color:var(--mh-text2);margin-top:4px"><b style="color:var(--mh-text)">Countries (' + cc.length + '):</b> ' + esc(cc.slice(0, 8).map(ccName).join(', ')) + '</b>' + (cc.length > 8 ? ' and ' + (cc.length - 8) + ' more' : '') + (both ? ', blocked both ways' : ', incoming only') + '.</div>';
+        /* 7-day trend for the open tab (owner) */
+        var days = S.days || [], dk = tab === 'in' ? 'inb' : 'outb', mxd = 1; days.forEach(function(d){ if ((d[dk] || 0) > mxd) mxd = d[dk]; });
+        var trend = days.length ? '<div style="display:flex;align-items:flex-end;gap:5px;margin-top:10px">' + days.map(function(d, i){ var v = d[dk] || 0, last = i === days.length - 1, wd = last ? 'Today' : new Date(d.d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' });
+          return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px" title="' + esc(wd + ': ' + n(v) + ' blocked') + '"><div style="width:100%;max-width:28px;height:' + Math.max(v ? 3 : 1, Math.round(v / mxd * 32)) + 'px;border-radius:3px;background:' + (last ? col[0] : 'rgba(127,127,127,.35)') + '"></div><div style="font-size:9.5px;color:var(--mh-text3)">' + esc(wd) + '</div></div>'; }).join('') + '</div>' : '';
+        body += tiDesc + geoDesc + tabsHtml + trend;
+        if (tab === 'in'){
+          if (tiOn) body += cap('Dangerous addresses') + table([['They tried to reach your network', 'ti_in']]) + top5(T.ti_in, tiLabel, 'Most blocked', true);
+          if (geoOn) body += cap('Blocked countries') + table([['They tried to connect to you', 'geo_in']]) + top5(T.geo_in, geoLabel, 'Most blocked');
+        } else {
+          if (tiOn) body += cap('Dangerous addresses') + table([['Your devices tried to reach them', 'ti_out', true]]) + top5(T.ti_out, tiLabel, 'Most blocked', true) +
+            (tried ? '<div style="font-size:12px;color:#ff3b30;margin-top:6px">A device on your network tried to contact a known-dangerous address. The router blocked it, but it can mean the device is infected.</div>' +
+              '<div style="display:flex;gap:6px;margin-top:6px"><button class="mh-btn sm" data-act="protout" style="background:#ff3b30">See what happened</button><button class="mh-btn sm sec" data-act="protclear">Clear</button></div>'
+            : ((p.events || []).some(function(e){ return e.kind === 'ti'; }) ? '<button class="mh-btn sm sec" data-act="protout" style="margin-top:6px">Past blocked attempts ›</button>' : ''));
+          if (geoOn) body += cap('Blocked countries') + (both ? table([['Your devices tried to reach them', 'geo_out']]) + top5(T.geo_out, geoLabel, 'Most blocked') + '<button class="mh-btn sm sec" data-act="protout" data-arg="geo" style="margin-top:6px">Which device? ›</button>'
+            : '<div style="font-size:12px;color:var(--mh-text2)">Countries are blocked for incoming connections only, so your own browsing isn’t affected. To also stop your devices reaching them, choose “Both ways” in Settings.</div>');
+        }
+      }
+      if (p.quar && p.quar.on){
+        body += cap('New devices') + '<div style="font-size:12.5px;color:var(--mh-text2)">' + (held.length
+          ? '<b style="color:#ff9500">' + held.length + ' waiting</b> for your OK before they get internet. <button class="mh-btn sm" data-act="protheld" style="background:#ff9500;margin-left:4px">Review</button>'
+          : 'A device that’s never been here gets no internet until you approve it. None waiting.') + '</div>';
+      }
+      if (p.err) body += '<div style="font-size:12px;color:#ff9500;margin-top:6px">⚠ ' + esc(p.err) + '</div>';
+      return '<div class="mh-pan" style="margin:0 0 12px;padding:12px 14px;border-radius:14px;background:' + col[1] + ';box-shadow:inset 4px 0 0 ' + col[0] + '">' +
+        '<div style="display:flex;gap:12px;align-items:center">' +
+          '<div style="flex:none;width:40px;height:40px;border-radius:11px;background:' + col[0] + ';display:grid;place-items:center">' +
+            svg('shield').replace('<svg ', '<svg style="width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" ') + '</div>' +
+          '<div style="flex:1;min-width:0"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:' + col[0] + '">Protection</div>' +
+            '<div style="font-size:15px;font-weight:700;margin-top:1px">' + esc(title) + '</div></div>' +
+          '<button class="mh-btn sm sec" data-act="protect" style="flex:none">Settings ›</button></div>' +
+        body + '</div>';
+    },
+    /* beta.3 router watch (owner's picks): changes to the router itself, failed sign-ins, ports opened through UPnP,
+       devices skipping AdGuard. Data: m.prot.guard (protect.lua guard_status). Its own panel under Protection; shown
+       on every router (access points: changes + sign-ins only). */
+    guardRows: function(){
+      var m = this.mh, g = m.prot && m.prot.guard;
+      if (!g || !g.ok || !g.on) return '';
+      var A = function(x){ return Array.isArray(x) ? x : []; }, n = function(v){ return Number(v || 0).toLocaleString(); };
+      var nowS = Math.floor(Date.now() / 1000), changes = A(g.changes), fresh = changes.filter(function(c){ return c.new; });
+      var dns = A(g.dns), up = g.upnp || {}, ul = A(up.list), fl = A(g.fails), f24 = g.fails24 || 0, priv = m.priv;
+      var hid = function(ip){ return priv ? 'hidden' : ip; };
+      var col = fresh.length ? ['#ff3b30', 'rgba(255,59,48,.10)'] : (dns.length || f24 >= 3) ? ['#ff9500', 'rgba(255,149,0,.10)'] : ['#34c759', 'rgba(52,199,89,.10)'];
+      var title = fresh.length ? (fresh.length === 1 ? 'Something changed on the router' : fresh.length + ' changes on the router')
+        : dns.length ? (dns.length === 1 ? 'A device is skipping AdGuard' : dns.length + ' devices are skipping AdGuard')
+        : f24 >= 3 ? 'Failed sign-ins to the router' : 'Nothing unusual';
+      /* well-known public DNS services, so "8.8.8.8" reads as "Google" */
+      var DNSN = function(ip){ return /^8\.8\.[48]\.[48]$/.test(ip) ? 'Google' : /^1\.[01]\.[01]\.[0-3]$/.test(ip) ? 'Cloudflare' : /^(9\.9\.9\.|149\.112\.112\.)/.test(ip) ? 'Quad9' : /^94\.140\.1[45]\./.test(ip) ? 'AdGuard DNS' :
+        /^208\.67\.22[02]\./.test(ip) ? 'OpenDNS' : /^45\.90\.(28|30)\./.test(ip) ? 'NextDNS' : /^194\.242\.2\./.test(ip) ? 'Mullvad' : /^76\.76\.(2|10)\./.test(ip) ? 'Control D' : /^185\.228\.16[89]\./.test(ip) ? 'CleanBrowsing' : /^86\.54\.11\./.test(ip) ? 'DNS4EU' : ''; };
+      var row = function(icon, label, value, extra){ return '<div style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(127,127,127,.15);font-size:12.5px"><span style="flex:none;width:18px;text-align:center">' + icon + '</span>' +
+        '<div style="flex:1;min-width:0"><div style="font-weight:600">' + label + '</div><div style="color:var(--mh-text2);margin-top:1px">' + value + '</div>' + (extra || '') + '</div></div>'; };
+      /* 1 changes the settings log can't see */
+      var chv = !g.ready ? 'Taking a first look at the router (a few minutes after an install or update)…'
+        : fresh.length ? fresh.map(function(c){ return '<div style="margin-top:3px"><b style="color:' + (c.sev === 'red' ? '#ff3b30' : 'var(--mh-text)') + '">' + esc(c.title) + '</b> · ' + esc(ago(nowS - (c.t || nowS))) + '<br>' + esc(c.detail || '') + '</div>'; }).join('')
+        : 'No changes to SSH keys, the admin password, scheduled jobs, the startup script, services or open ports' + (changes.length ? ' since you last checked.' : '.');
+      var body = row('🔧', 'Changes to the router', chv, fresh.length ? '<div style="font-size:11.5px;color:var(--mh-text2);margin-top:4px">If you (or an app you installed) didn’t do this, change the admin password and run the vulnerability check.</div>' +
+        '<div style="margin-top:6px"><button class="mh-btn sm" data-act="guardack">That was me</button></div>' : '');
+      /* 2 failed sign-ins */
+      body += row('🔑', 'Failed sign-ins', f24 ? '<b style="color:var(--mh-text)">' + n(f24) + '</b> in the last 24 hours: ' + fl.map(function(f){ return n(f.n) + ' ' + (f.w === 'ssh' ? 'SSH' : 'admin page') + ' from ' + esc(f.lan ? hid(f.ip) : f.ip + ' (internet)'); }).join(', ') + '.'
+        : 'None in the last 24 hours' + (g.fails7 ? ' (' + n(g.fails7) + ' this week).' : '.'));
+      if (!g.ap){
+        /* 3 UPnP */
+        var uv = !up.installed ? 'UPnP isn’t installed, so no device can open ports to the internet by itself.' : !up.on ? 'UPnP is off, so no device can open ports to the internet by itself.'
+          : !ul.length ? 'UPnP is on; no device has opened a port right now.'
+          : '<b style="color:var(--mh-text)">' + ul.length + ' port' + (ul.length === 1 ? '' : 's') + '</b> open to the internet: ' + ul.slice(0, 6).map(function(x){ return esc(priv ? 'a device' : (x.name || x.ip)) + ' → ' + x.port + '/' + esc(x.proto) + (x.desc ? ' (' + esc(x.desc) + ')' : ''); }).join(', ') + (ul.length > 6 ? ' and ' + (ul.length - 6) + ' more' : '') + '.';
+        body += row('🔌', 'Ports opened by devices (UPnP)', uv);
+        /* 4 devices skipping AdGuard */
+        var kindW = function(k){ return k === 'dot' ? 'encrypted DNS' : k === 'doh' ? 'DNS over HTTPS' : 'its own DNS server'; };
+        var dv = !dns.length ? 'In the last 24 hours every device used your DNS server' + (g.dns_target ? ' (' + esc(hid(g.dns_target)) + ')' : '') + ', so AdGuard’s blocking applies to all of them.'
+          : dns.slice(0, 6).map(function(d){ var w = A(d.dst).map(function(ip){ return DNSN(ip) || ip; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(', ');
+              return '<div style="margin-top:3px"><b style="color:var(--mh-text)">' + esc(priv ? 'A device' : (d.name || d.ip)) + '</b>: ' + esc(A(d.kinds).map(kindW).join(' + ')) + (w ? ' (' + esc(w) + ')' : '') + ' · ' + esc(ago(nowS - (d.last || nowS))) +
+                /* Dismiss (owner): hidden until the device does it again */
+                ' <button data-act="dnsdismiss" data-arg="' + esc(d.ip) + '" title="Hide this until the device skips AdGuard again" style="border:0;background:none;color:var(--mh-blue);font-size:11.5px;font-weight:600;cursor:pointer;padding:0 0 0 4px">Dismiss</button></div>'; }).join('');
+        var dx = g.dnsfix ? '<div style="font-size:11.5px;color:' + (g.dnsfix_active ? 'var(--mh-green)' : '#ff9500') + ';margin-top:4px">' + (g.dnsfix_active ? '✓ Plain DNS from every device is sent back to ' + esc(hid(g.dns_target || 'your DNS server')) + ' and encrypted DNS is refused (Settings → Protection).' : '⚠ “Send DNS back to AdGuard” is on, but its rules aren’t loaded yet.') + '</div>'
+          : dns.length ? '<div style="font-size:11.5px;color:var(--mh-text2);margin-top:4px">Ad and tracker blocking doesn’t apply to ' + (dns.length === 1 ? 'it' : 'them') + '. Turn on “Send DNS back to AdGuard”, or switch off Private DNS / Secure DNS on the device.</div><div style="margin-top:6px"><button class="mh-btn sm" data-act="protect">Fix in Settings ›</button></div>' : '';
+        body += row('📡', 'Devices skipping AdGuard', dv, dx);
+      }
+      return '<div class="mh-pan" style="margin:0 0 12px;padding:12px 14px;border-radius:14px;background:' + col[1] + ';box-shadow:inset 4px 0 0 ' + col[0] + '">' +
+        '<div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">' +
+          '<div style="flex:none;width:40px;height:40px;border-radius:11px;background:' + col[0] + ';display:grid;place-items:center">' +
+            svg('shield').replace('<svg ', '<svg style="width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" ') + '</div>' +
+          '<div style="flex:1;min-width:0"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:' + col[0] + '">Router watch</div>' +
+            '<div style="font-size:15px;font-weight:700;margin-top:1px">' + esc(title) + '</div></div>' +
+          '<button class="mh-btn sm sec" data-act="protect" style="flex:none">Settings ›</button></div>' +
+        body + '</div>';
+    },
+    guardAck: function(){
+      var self = this;
+      rpcx('machome', 'prot_guard_ack').then(function(){ return rpc('machome', 'prot_status'); })
+        .then(function(p){ if (p && p.ok) self.mh.prot = p; self.paint(); self.toast('Marked as yours. Router watch keeps watching.'); })
+        .catch(function(e){ self.toast('Couldn’t save that: ' + ((e && e.message) || 'error')); });
+    },
+    /* "Dismiss" on a device skipping AdGuard (owner): hidden until it's seen doing it again */
+    dnsDismiss: function(ip){
+      var self = this;
+      rpcx('machome', 'prot_dns_dismiss', { ip: ip }).then(function(r){ if (!r || !r.ok) throw new Error((r && r.err) || 'error'); return rpc('machome', 'prot_status'); })
+        .then(function(p){ if (p && p.ok) self.mh.prot = p; self.paint(); self.toast('Dismissed. It shows up again only if that device skips AdGuard again.'); })
+        .catch(function(e){ self.toast('Couldn’t dismiss it: ' + ((e && e.message) || 'error')); });
+    },
+    /* after blocking countries both ways (owner's pick): once the rules are loaded, check that AdGuard still answers
+       names it has to look up on the internet and that the VPN tunnels are connected; offer to undo if not */
+    bothAfter: function(){
+      var self = this, A = function(x){ return Array.isArray(x) ? x : []; }, tries = 0;
+      var check = function(){
+        rpc('machome', 'prot_health').then(function(h){
+          if (!h || !h.ok) return;
+          var tun = A(h.tunnels), bad = tun.filter(function(t){ return !t.ok; });
+          if (h.dns && !bad.length){ self.toast('Checked after blocking both ways: DNS answers' + (tun.length ? ', ' + tun.length + ' VPN tunnel' + (tun.length > 1 ? 's' : '') + ' connected' : '') + ' ✓'); return; }
+          self.openModal('<div class="hic" style="background:' + GRAD.orange + '">' + svg('shield') + '</div><h2>Something stopped working</h2>' +
+            '<p>Checked after blocking countries both ways:</p><ul style="text-align:left;font-size:13px;padding-left:18px">' +
+            (h.dns ? '' : '<li>Your DNS server' + (h.dns_target ? ' (' + esc(self.mh.priv ? 'hidden' : h.dns_target) + ')' : '') + ' didn’t answer a test lookup, so websites may not open.</li>') +
+            bad.map(function(t){ return '<li>VPN tunnel ' + esc(t.via) + ' isn’t connected.</li>'; }).join('') + '</ul>' +
+            '<p>Switch countries back to <b>Incoming only</b>? Your other settings stay as they are.</p>' +
+            '<div class="err" data-e></div><div class="btns"><button data-m="cancel">Keep both ways</button><button class="pri" data-m="ok">Incoming only</button></div>', {
+            ok: function(md, b){ b.disabled = true;
+              rpcx('machome', 'prot_set', { geo: { dir: 'in' } }).then(function(r){ if (!r || !r.ok) throw new Error((r && r.err) || 'The router didn’t accept the change'); self.mh.prot = r; self.closeModal(); self.toast('Countries are blocked for incoming connections only again.'); self.paint(); })
+                .catch(function(e){ b.disabled = false; md.querySelector('[data-e]').textContent = e.message; }); }
+          });
+        }).catch(function(){});
+      };
+      /* wait for the list download + rule load to finish (up to ~4 minutes), then check */
+      var wait = function(){
+        rpc('machome', 'prot_status').then(function(p){ if (p && p.ok && p.busy && ++tries < 12) return setTimeout(wait, 20000); setTimeout(check, 10000); })
+          .catch(function(){ setTimeout(check, 10000); });
+      };
+      setTimeout(wait, 15000);
+    },
+    /* "Allow" on a top-5 address (owner): confirm, then add it to the allow list */
+    allowAddr: function(ip){
+      var self = this;
+      this.openModal('<div class="hic" style="background:' + GRAD.indigo + '">' + svg('shield') + '</div><h2>Allow ' + esc(ip) + '?</h2>' +
+        '<p>The router will stop blocking this address in both directions, including country blocking. Only do this for an address you trust (for example a game or work server). You can remove it later from the allow list in Settings → Protection.</p>' +
+        '<div class="err" data-e></div><div class="btns"><button data-m="cancel">Cancel</button><button class="pri" data-m="ok">Allow</button></div>', {
+        ok: function(md, b){ b.disabled = true;
+          rpcx('machome', 'prot_allow', { ip: ip }).then(function(x){ if (!x || !x.ok) throw new Error((x && x.err) || 'The router didn’t accept the change'); self.closeModal(); self.toast('Allowed: the router stops blocking ' + ip + ' within a minute.'); })
+            .catch(function(e){ b.disabled = false; md.querySelector('[data-e]').textContent = e.message; }); }
+      });
+    },
+    /* "What's new" once per browser after an update (owner) */
+    whatsNew: function(){
+      var prev = null; try { prev = localStorage.getItem('machome-seen-ver'); localStorage.setItem('machome-seen-ver', MH_VERSION); } catch (e) { return; }
+      if (!prev || prev === MH_VERSION || !WHATS_NEW.length || document.getElementById('machome-modal')) return;
+      this.openModal('<div class="hic" style="background:' + GRAD.indigo + '">' + svg('shield') + '</div><h2>What’s new in ' + esc(MH_VERSION) + '</h2>' +
+        '<ul style="text-align:left;font-size:13px;line-height:1.5;padding-left:18px;margin:8px 0">' + WHATS_NEW.map(function(x){ return '<li style="margin:5px 0">' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<p style="font-size:12px;color:var(--mh-text3)">Everything is explained in About (bottom of the page).</p><div class="btns"><button class="pri" data-m="cancel">Got it</button></div>', {});
+    },
+    protSummary: function(){
+      var p = this.mh.prot; if (!p) return '…';
+      if (p.ap) return 'Runs on your main router';
+      var on = [], cc = (p.geo && p.geo.cc) || [];
+      if (p.ti && p.ti.on) on.push('known-bad addresses');
+      if (p.geo && p.geo.on) on.push(cc.length + ' countr' + (cc.length === 1 ? 'y' : 'ies'));
+      if (p.quar && p.quar.on) on.push('new devices held');
+      return on.length ? 'On · ' + on.join(', ') : 'Off · block known-bad addresses or countries, hold new devices';
+    },
+    openProtection: function(msg){
+      var self = this, m = this.mh;
+      var shell = function(inner){ return '<div class="hic" style="background:' + GRAD.indigo + '">' + svg('shield') + '</div><h2>Protection</h2>' + inner; };
+      if (!document.getElementById('machome-modal') || !msg) this.openModal(shell('<p>Loading…</p><div class="btns"><button data-m="cancel">Close</button></div>'), {});
+      rpc('machome', 'prot_status').then(function(p){
+        if (!document.getElementById('machome-modal')) return;
+        if (!p || !p.ok){ self.openModal(shell('<p>Couldn’t read the protection settings from the router.</p><div class="btns"><button data-m="cancel">Close</button></div>'), {}); return; }
+        m.prot = p;
+        if (p.ap){ self.openModal(shell('<p>This router is an access point, so its traffic goes through your main router. Turn these on in the Home tab of your <b>main router</b>: they protect every device, including the ones connected here.</p><div class="btns"><button data-m="cancel">Close</button></div>'), {}); return; }
+        var now = Math.floor(Date.now() / 1000), t = p.today || {}, held = (p.quar && p.quar.held) || [], gd = p.guard && p.guard.ok ? p.guard : null, bothOk = false;
+        var sw = function(k, on){ return '<button class="mh-sw' + (on ? ' on' : '') + '" data-m="sw" data-arg="' + k + '" aria-label="Toggle"></button>'; };
+        var sec = function(title, desc, k, on, body){ return '<div class="mh-mrow" style="align-items:flex-start"><span><b>' + title + '</b><small>' + desc + '</small></span><span>' + sw(k, on) + '</span></div>' + (body || ''); };
+        var stat = function(s){ return '<div style="margin:-4px 0 10px 2px;font-size:12px;color:var(--mh-text2)">' + s + '</div>'; };
+        var status = (p.busy ? '<p style="color:var(--mh-blue)">⏳ Downloading the lists and loading the firewall rules…</p>' : '') +
+          (p.err ? '<p style="color:var(--mh-orange)">⚠ ' + esc(p.err) + '</p>' : '') + (msg ? '<p style="color:var(--mh-green)">' + esc(msg) + '</p>' : '');
+        var tiStat = p.ti.on ? (p.ti.n ? Number(p.ti.n).toLocaleString() + ' address ranges · updated ' + (p.ti.t ? ago(now - p.ti.t) : '—') + ' · blocked today: <b>' + (t.ti_out || 0) + '</b> from devices here, <b>' + (t.ti_in || 0) + '</b> from the internet' : 'Lists not downloaded yet') : '';
+        var html = shell(status +
+          '<p style="font-size:13px;color:var(--mh-text2);margin-top:0">Extra protection using this router’s own firewall. All optional, each with its own switch; turning one off removes its rules completely.</p>' +
+          sec('Block known-bad addresses', 'Daily free lists of malware servers, botnets and hijacked networks (Spamhaus DROP, FireHOL level 1), blocked both ways. You get an alert when a device here tries to reach one: a common sign of an infected device. Your own network’s addresses are never on it.', 'ti', p.ti.on,
+            (tiStat ? stat(tiStat) : '') +
+            '<label class="mh-mrow" style="display:block"><span><b>Always allow</b><small>One address or range per line (like 1.2.3.4 or 1.2.3.0/24), if something you trust is ever on a list.</small></span>' +
+            '<textarea id="mh-pallow" rows="2" style="width:100%;margin-top:6px;font-family:monospace;font-size:12px">' + esc(((p.ti && p.ti.allow) || []).join('\n')) + '</textarea></label>') +
+          sec('Block countries', 'Blocks every address in the countries you choose (lists from ipdeny.com, updated weekly). Broader than the list above: some normal websites and apps are hosted abroad.', 'geo', p.geo.on,
+            /* presets (owner): one click for users who don't know what to block */
+            '<div class="mh-mrow" style="display:block"><b>Not sure what to block?</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
+              '<button style="border:0;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;background:var(--mh-blue,#007aff);color:#fff" data-m="ccset" data-arg="rec" title="' + esc(CC_PRESET.rec.join(', ').toUpperCase()) + '">Recommended (' + CC_PRESET.rec.length + ')</button>' +
+              '<button style="border:0;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;background:rgba(127,127,127,.18);color:inherit" data-m="ccset" data-arg="all" title="' + esc(CC_PRESET.all.join(', ').toUpperCase()) + '">Thorough (' + CC_PRESET.all.length + ')</button></div>' +
+              '<small data-ccnote style="display:block;margin-top:6px;color:var(--mh-text2)"><span style="font-weight:600">Recommended</span>: the countries most home networks see attacks from and rarely need connections from (Russia, China, North Korea, Iran, Belarus). <span style="font-weight:600">Thorough</span>: ' + CC_PRESET.all.length + ' countries that are frequent sources of scans and attacks; more protection, and more chance an app or game server is caught. Both fill the box below; press Save to apply.</small></div>' +
+            '<label class="mh-mrow" style="display:block"><span><b>Countries</b><small>Two-letter codes, separated by commas. Quick add: ' +
+              ['cn', 'ru', 'kp', 'ir'].map(function(c){ return '<a href="#" data-m="cc" data-arg="' + c + '">' + c.toUpperCase() + '</a>'; }).join(' · ') + '</small></span>' +
+            '<input id="mh-pcc" type="text" value="' + esc(((p.geo && p.geo.cc) || []).join(', ').toUpperCase()) + '" placeholder="e.g. CN, RU" style="width:100%;margin-top:6px"></label>' +
+            '<div class="mh-mrow" style="display:block"><b>Direction</b><br>' +
+              '<label style="display:block;margin-top:4px"><input type="radio" name="mh-pdir" value="in"' + (p.geo.dir !== 'both' ? ' checked' : '') + '> <b>Incoming only</b> (recommended): nobody there can connect to you; your browsing isn’t affected</label>' +
+              '<label style="display:block;margin-top:4px"><input type="radio" name="mh-pdir" value="both"' + (p.geo.dir === 'both' ? ' checked' : '') + '> <b>Both ways</b>: devices here can’t reach those countries either. Before saving, Router Home shows what that would cut right now, and checks DNS and the VPN afterwards.</label>' +
+              '<label style="display:block;margin-top:6px"><input type="checkbox" id="mh-peach"' + (p.geo.each ? ' checked' : '') + '> Alert each time a device here is blocked (both ways only; can be noisy)</label></div>' +
+            (p.geo.on ? stat('Blocked today: <b>' + (t.geo_in || 0) + '</b> incoming' + (p.geo.dir === 'both' ? ', <b>' + (t.geo_out || 0) + '</b> outgoing' : '')) : '')) +
+          sec('Hold new devices until I approve them', 'A device that has never been on your network gets no internet until you press Approve in the Home tab (you get an alert). Devices already here count as approved. Phones with a “private Wi-Fi address” can look new again now and then.', 'quar', p.quar.on,
+            '<label style="display:block;margin:-2px 0 10px 2px;font-size:13px"><input type="checkbox" id="mh-pguest"' + (p.quar.guest_ok ? ' checked' : '') + '> Let devices on the guest Wi-Fi through anyway (they’re kept apart from your network)</label>' +
+            (held.length ? stat('<b>' + held.length + '</b> waiting · <a href="#" data-m="held">Review</a>') : '')) +
+          /* beta.3 router watch (owner's picks): read-only, on unless switched off; the DNS redirect is opt-in */
+          sec('Watch the router', 'Alerts when something changes on the router that its settings log can’t see (SSH keys, admin password, scheduled jobs, startup script, new services or open ports), on repeated wrong admin passwords, when a device opens a port through UPnP, and when a device skips AdGuard with its own or encrypted DNS. Only watches; changes nothing. Shown in the Security card.', 'watch', !gd || gd.on !== false,
+            '<label style="display:block;margin:-2px 0 10px 2px;font-size:13px"><input type="checkbox" id="mh-pdnsfix"' + (gd && gd.dnsfix ? ' checked' : '') + '> <b>Send DNS back to AdGuard</b>: a device that asks another DNS server gets its answer from ' + esc(gd && gd.dns_target ? (m.priv ? 'your DNS server' : gd.dns_target) : 'your DNS server') + ' instead, and encrypted DNS (port 853) is refused so it falls back. AdGuard then lists those lookups under the router. DNS over HTTPS can’t be redirected.</label>') +
+          '<label class="mh-mrow"><span><b>Daily summary alert</b><small>Once a day: how many connections were blocked (only when something was).</small></span><span><input type="checkbox" id="mh-psum"' + (p.summary ? ' checked' : '') + '></span></label>' +
+          '<p style="font-size:12px;color:var(--mh-text2)">Lag under load (Smart Queue) is in Settings → Auto-heal → “Try SQM for lag under load”. Live connections are in the Connections card on the Home tab.</p>' +
+          '<div data-bc></div><div class="err" data-e></div><div class="btns"><button data-m="cancel">Close</button>' + ((p.ti.on || p.geo.on) ? '<button data-m="upd">Update lists now</button>' : '') + '<button class="pri" data-m="save">Save</button></div>');
+        self.openModal(html, {
+          sw: function(md, b){ b.classList.toggle('on'); },
+          ccset: function(md, b){ var k = b.getAttribute('data-arg') === 'all' ? 'all' : 'rec', i = md.querySelector('#mh-pcc'); i.value = CC_PRESET[k].join(', ').toUpperCase();
+            var g = md.querySelector('[data-arg="geo"]'); if (g) g.classList.add('on');
+            if (k === 'rec'){ var r = md.querySelector('input[name="mh-pdir"][value="in"]'); if (r) r.checked = true; }
+            self.toast((k === 'rec' ? 'Recommended' : 'Thorough') + ' list filled in (' + CC_PRESET[k].length + ' countries). Press Save to apply.'); },
+          cc: function(md, b){ var i = md.querySelector('#mh-pcc'), c = b.getAttribute('data-arg').toUpperCase(), cur = i.value.split(/[\s,]+/).filter(Boolean).map(function(x){ return x.toUpperCase(); }); if (cur.indexOf(c) < 0) cur.push(c); i.value = cur.join(', '); var g = md.querySelector('[data-arg="geo"]'); if (g) g.classList.add('on'); },
+          held: function(){ self.openHeld(); },
+          upd: function(md, b){ b.disabled = true; rpcx('machome', 'prot_update').then(function(){ self.toast('Updating the lists…'); setTimeout(function(){ self.openProtection('Lists updated.'); }, 15000); }).catch(function(e){ b.disabled = false; md.querySelector('[data-e]').textContent = e.message; }); },
+          save: function(md, b){
+            var on = function(k){ var x = md.querySelector('[data-arg="' + k + '"]'); return !!(x && x.classList.contains('on')); };
+            var cc = md.querySelector('#mh-pcc').value.split(/[\s,;]+/).filter(Boolean).map(function(x){ return x.toLowerCase(); });
+            var bad = cc.filter(function(x){ return !/^[a-z]{2}$/.test(x); });
+            if (bad.length){ md.querySelector('[data-e]').textContent = '“' + bad[0] + '” isn’t a two-letter country code (like CN or RU).'; return; }
+            if (on('geo') && !cc.length){ md.querySelector('[data-e]').textContent = 'Add at least one country, or turn country blocking off.'; return; }
+            var dir = (md.querySelector('input[name="mh-pdir"]:checked') || {}).value || 'in';
+            var a = { ti: { on: on('ti'), allow: md.querySelector('#mh-pallow').value.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean) },
+                      geo: { on: on('geo'), cc: cc, dir: dir, each: md.querySelector('#mh-peach').checked },
+                      quar: { on: on('quar'), guest_ok: md.querySelector('#mh-pguest').checked }, summary: md.querySelector('#mh-psum').checked,
+                      watch: { on: on('watch'), dnsfix: md.querySelector('#mh-pdnsfix').checked } };
+            /* "Both ways" check (owner's pick): newly blocking outgoing, or a different country list while both ways */
+            var needCheck = a.geo.on && dir === 'both' && (!p.geo.on || p.geo.dir !== 'both' || cc.slice().sort().join(',') !== (p.geo.cc || []).slice().sort().join(','));
+            var go = function(){
+              b.disabled = true;
+              rpcx('machome', 'prot_set', a).then(function(r){
+                if (!r || !r.ok) throw new Error((r && r.err) || 'The router didn’t accept the settings');
+                m.prot = r; self.closeModal();
+                self.toast((a.ti.on || a.geo.on) ? 'Protection saved · downloading the lists (about a minute)' : 'Protection saved');
+                self.paint();
+                if (needCheck) self.bothAfter();
+              }).catch(function(e){ b.disabled = false; md.querySelector('[data-e]').textContent = e.message; });
+            };
+            if (!needCheck || bothOk) return go();
+            b.disabled = true;
+            rpc('machome', 'prot_bothcheck', { cc: cc }).then(function(r){
+              b.disabled = false;
+              var A = function(x){ return Array.isArray(x) ? x : []; }, conns = A(r && r.conns), hits = A(r && r.vpn).filter(function(v){ return v.hit; });
+              if (!r || !r.ok || r.nodb || (!conns.length && !hits.length)) return go();
+              bothOk = true;
+              md.querySelector('[data-bc]').innerHTML = '<div style="text-align:left;font-size:12.5px;padding:10px 12px;border-radius:10px;background:rgba(255,149,0,.14);margin:8px 0"><b>Before blocking both ways</b>' +
+                (conns.length ? '<div style="margin-top:4px">These connections are open right now and would be cut:</div>' + conns.slice(0, 8).map(function(c){
+                  return '<div style="margin-top:2px">• <b>' + esc(m.priv ? 'A device' : (c.name || c.ip)) + '</b> → ' + esc(ccName(c.cc)) + ' (' + c.n + ' connection' + (c.n === 1 ? '' : 's') + (A(c.dsts).length && !m.priv ? ', e.g. ' + esc(c.dsts[0]) : '') + ')' +
+                    (c.dns ? ' <b style="color:#ff3b30">this is your DNS server: websites would stop opening</b>' : '') + '</div>'; }).join('') : '') +
+                (hits.length ? '<div style="margin-top:4px">VPN server' + (hits.length > 1 ? 's' : '') + ' in a listed country: ' + esc(hits.map(function(v){ return v.via + ' (' + ccName(v.cc) + ')'; }).join(', ')) + '. The router’s own VPN connection keeps working, but nothing in that country can be reached through it.</div>' : '') +
+                '<div style="margin-top:6px">Press <b>Save</b> again to block both ways anyway, or choose Incoming only.</div></div>';
+            }).catch(function(){ b.disabled = false; go(); });
+          }
+        });
+      });
+    },
+    /* 2.9.0 (owner): "See what happened" on the Protection panel's red warning: which device tried to reach which
+       dangerous address (and blocked countries, if those are blocked both ways), how often, when. Clear = the warning
+       goes back to normal until the next attempt (rpc prot_clear; the list itself stays). Data: prot_status.events. */
+    openOut: function(kind){
+      var self = this, m = this.mh; kind = kind === 'geo' ? 'geo' : 'ti';   /* 'geo' = "Which device?" for blocked countries (owner) */
+      rpc('machome', 'prot_status').then(function(r){
+        if (r && r.ok) m.prot = r;
+        var ev = ((r && r.events) || []).filter(function(e){ return e.kind === kind; }), now = Math.floor(Date.now() / 1000);
+        var PORTS = { '80': 'web page', '443': 'secure web page', '53': 'name lookup', '853': 'name lookup', '123': 'clock sync', '22': 'remote login', '23': 'remote login (telnet)', '25': 'email', '587': 'email', '3389': 'remote desktop', '1194': 'VPN', '51820': 'VPN' };
+        var rows = ev.length ? ev.map(function(e, i){
+          var key = e.mac ? self.anonKey(e.mac) : null, known = key && m.devMap && m.devMap[key];
+          var who = m.priv ? 'A device' : (e.name || (known && (known.alias || known.name)) || e.ip || 'A device');
+          var where = (m.priv ? 'a dangerous address' : esc(e.dst)) + (e.cc ? ' in <b>' + esc(ccName(e.cc)) + '</b>' : '');
+          var what = e.kind === 'ti' ? 'tried to reach ' + where + (e.list ? ' <span style="color:var(--mh-text3)">(on the ' + esc(e.list) + ' list)</span>' : '')
+                                     : 'tried to reach ' + where + ' <span style="color:var(--mh-text3)">(blocked country)</span>';
+          var port = e.dpt ? ' · ' + (PORTS[String(e.dpt)] ? PORTS[String(e.dpt)] + ' (port ' + esc(e.dpt) + ')' : 'port ' + esc(e.dpt)) : '';
+          var when = (e.n > 1 ? '<b>' + Number(e.n).toLocaleString() + ' times</b> · last ' : '') + (e.last ? ago(now - e.last) : '') + (e.n > 1 && e.first ? ' · first ' + ago(now - e.first) : '');
+          return '<div style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 0;border-top:1px solid rgba(127,127,127,.18)"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13.5px">' + esc(who) +
+            (e.new ? ' <span class="mh-new" style="background:' + (e.kind === 'ti' ? 'var(--mh-red)' : '#ff9500') + '">NEW</span>' : '') +
+            '</div><div style="font-size:12.5px;line-height:1.45;margin-top:2px">' + what + port + '</div><div style="font-size:11.5px;color:var(--mh-text3);margin-top:2px">' + when + (m.priv || !e.ip ? '' : ' · from ' + esc(e.ip)) + '</div></div>' +
+            '<div style="flex:none;display:flex;flex-direction:column;gap:4px">' + (known && !m.priv ? '<button data-m="dev" data-arg="' + esc(key) + '">Device ›</button>' : '') + '<button data-m="allow" data-arg="' + i + '" title="Stop blocking this address">Allow</button></div></div>';
+        }).join('') : '<p>' + (kind === 'geo' ? 'No device here has tried to reach a blocked country since the router started keeping track.' : 'Nothing has been blocked going out from your devices yet.') + '</p>';
+        /* blocked countries: totals per device first (device · countries · attempts) */
+        var per = {}; if (kind === 'geo') ev.forEach(function(e){ var k2 = e.mac ? self.anonKey(e.mac) : null, kn = k2 && m.devMap && m.devMap[k2]; var w = m.priv ? 'A device' : (e.name || (kn && (kn.alias || kn.name)) || e.ip || 'A device'); var x = per[w] = per[w] || { n: 0, cc: {} }; x.n += e.n || 1; if (e.cc) x.cc[e.cc] = (x.cc[e.cc] || 0) + (e.n || 1); });
+        var perHtml = Object.keys(per).sort(function(a, b){ return per[b].n - per[a].n; }).map(function(w){ var cs = Object.keys(per[w].cc).sort(function(a, b){ return per[w].cc[b] - per[w].cc[a]; }).map(function(c){ return esc(ccName(c)) + ' ' + Number(per[w].cc[c]).toLocaleString(); }).join(', ');
+          return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;text-align:left"><span><b>' + esc(w) + '</b>' + (cs ? ' <span style="color:var(--mh-text2)">· ' + cs + '</span>' : '') + '</span><b>' + Number(per[w].n).toLocaleString() + '</b></div>'; }).join('');
+        var html = '<div class="hic" style="background:' + (kind === 'geo' ? GRAD.orange : GRAD.red) + '">' + svg('shield') + '</div><h2>' + (kind === 'geo' ? 'Which device tried blocked countries' : 'What your devices tried to reach') + '</h2>' +
+          (kind === 'geo' ? '<p style="font-size:13px;color:var(--mh-text2)">All of these were blocked. If an app or game stopped working, the device and country here are the likely reason: press <b>Allow</b> on an address you trust, or set countries back to incoming only in Settings → Protection. Busy devices are sampled, so counts can be lower than the totals.</p>' + (perHtml ? '<div style="margin:6px 0 10px">' + perHtml + '</div>' : '')
+          : '<p style="font-size:13px;color:var(--mh-text2)">The router blocked every one of these, so nothing got through. A device that keeps trying can be infected: run a virus scan on it, update it, or pause it from its device page. ' +
+          'If it’s an address you trust, press Allow.</p>') +
+          '<div style="max-height:52vh;overflow:auto">' + rows + '</div>' +
+          '<div class="err" data-e></div><div class="btns"><button data-m="cancel">Close</button>' +
+          ((kind === 'ti' && r && r.out_new) ? '<button class="pri" data-m="clear">Clear the warning</button>' : '') + '</div>';
+        self.openModal(html, {
+          allow: function(md, b){ var e = ev[Number(b.getAttribute('data-arg'))]; if (!e) return; b.disabled = true;
+            rpcx('machome', 'prot_allow', { ip: e.dst }).then(function(x){ if (!x || !x.ok) throw new Error((x && x.err) || 'The router didn’t accept the change'); b.textContent = 'Allowed'; self.toast('Allowed: the router stops blocking ' + (m.priv ? 'that address' : e.dst) + ' within a minute.'); })
+              .catch(function(er){ b.disabled = false; md.querySelector('[data-e]').textContent = er.message; }); },
+          clear: function(md, b){ self.clearOut(b, md); },
+          dev: function(md, b){ var k = b.getAttribute('data-arg'); self.closeModal(); self.openDevice(k); }
+        });
+      });
+    },
+    clearOut: function(b, md){
+      var self = this, m = this.mh; if (b) b.disabled = true;
+      rpcx('machome', 'prot_clear', {}).then(function(x){
+        if (!x || !x.ok) throw new Error((x && x.err) || 'The router didn’t accept the change');
+        if (m.prot){ m.prot.out_new = 0; (m.prot.events || []).forEach(function(e){ e.new = false; }); }
+        if (md) self.closeModal();
+        self.toast('Warning cleared. It comes back only if a device tries again.'); self.paint();
+      }).catch(function(e){ if (b) b.disabled = false; if (md) md.querySelector('[data-e]').textContent = e.message; else self.toast(e.message); });
+    },
+    /* "New device waiting" banner → Approve / Keep blocked */
+    openHeld: function(){
+      var self = this, m = this.mh;
+      rpc('machome', 'prot_status').then(function(r){
+        if (r && r.ok) m.prot = r;
+        var hl = (r && r.quar && r.quar.held) || [], now = Math.floor(Date.now() / 1000);
+        var rows = hl.length ? hl.map(function(h){
+          return '<div class="mh-mrow"><span><b>' + esc(m.priv ? 'Device' : (h.name || 'Unknown device')) + '</b><small>' + esc(m.priv ? 'details hidden' : (h.mac + (h.ip ? ' · ' + h.ip : ''))) + (h.t ? ' · joined ' + ago(now - h.t) : '') + '</small></span>' +
+            '<span style="display:flex;gap:6px"><button class="pri" data-m="ok" data-arg="' + esc(h.mac) + '">Approve</button><button data-m="no" data-arg="' + esc(h.mac) + '">Keep blocked</button></span></div>'; }).join('')
+          : '<p>No devices are waiting right now.</p>';
+        var html = '<div class="hic" style="background:' + GRAD.orange + '">' + svg('lock') + '</div><h2>New devices waiting</h2>' +
+          '<p style="font-size:13px;color:var(--mh-text2)">These joined your network for the first time and have no internet until you approve them. “Keep blocked” leaves a device blocked; you can unblock it later in the Clients card.</p>' + rows +
+          '<div class="err" data-e></div><div class="btns"><button data-m="cancel">Close</button></div>';
+        var dec = function(md, b, allow){
+          b.disabled = true;
+          rpcx('machome', 'prot_decide', { mac: b.getAttribute('data-arg'), allow: allow }).then(function(x){
+            if (!x || !x.ok) throw new Error((x && x.err) || 'The router didn’t accept the change');
+            self.toast(allow ? 'Approved: it has internet now' : 'Kept blocked'); self.openHeld(); self.paint();
+          }).catch(function(e){ b.disabled = false; md.querySelector('[data-e]').textContent = e.message; });
+        };
+        self.openModal(html, { ok: function(md, b){ dec(md, b, true); }, no: function(md, b){ dec(md, b, false); } });
+      });
+    },
+    /* ---- Connections card (2.9.0): who each device is talking to, live. Data: rpc prot_conns (conntrack + AdGuard names
+       + country lookup). Polls every 5 s only after "Show live connections", and stops when the page is hidden. */
+    connHtml: function(){
+      var m = this.mh, C = m.conn || {};
+      if (this.isAP()) return '<div class="mh-empty">This router is an access point, so its devices’ connections go through your main router. Open the main router’s Home tab to see them.</div>';
+      if (!C.on) return '<div class="mh-stn" style="margin:0 0 10px">See which websites each device is talking to right now, the country and how much data. Nothing is stored, and it only runs while you watch.</div>' +
+        '<button class="mh-btn" data-act="conn" data-arg="start">Show live connections</button>';
+      var d = C.data; if (!d) return '<div class="mh-empty">Reading connections…</div>';
+      if (!d.ok) return '<div class="mh-empty">Couldn’t read the connections: ' + esc(d.err || 'error') + '</div><button class="mh-btn sec" data-act="conn" data-arg="stop">Stop</button>';
+      var priv = m.priv, names = {};
+      (this.clientsArr() || []).forEach(function(c){ if (c && c.ip) names[c.ip] = c.alias || c.name || c.ip; });
+      var dn = function(ip){ return priv ? 'Device' : (names[ip] || ip); };
+      var flag = function(cc){ return cc && cc.length === 2 ? ccName(cc) : ''; };
+      var devs = C.devs || [];
+      var chips = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' +
+        '<button class="mh-btn' + (C.sel ? ' sec' : '') + '" data-act="conn" data-arg="all" style="padding:3px 10px;font-size:12px">All devices</button>' +
+        devs.slice(0, 10).map(function(ip){ return '<button class="mh-btn' + (C.sel === ip ? '' : ' sec') + '" data-act="conn" data-arg="' + esc(ip) + '" style="padding:3px 10px;font-size:12px">' + esc(dn(ip)) + '</button>'; }).join('') + '</div>';
+      var rows = (d.list || []).map(function(a){
+        var site = priv ? 'hidden' : (a.name || a.dst);
+        return '<tr' + (a.bad ? ' style="color:var(--mh-red);font-weight:600"' : '') + '>' + (C.sel ? '' : '<td>' + esc(dn(a.src)) + '</td>') +
+          '<td title="' + esc(priv ? '' : a.dst) + '">' + (a.bad ? '⚠ ' : '') + esc(site) + (a.bad ? ' <small>(on ' + esc(a.bad) + ')</small>' : '') + '</td>' +
+          '<td>' + esc(flag(a.cc)) + '</td><td>' + esc(String(a.proto || '').toUpperCase()) + (a.port != null ? ' ' + a.port : '') + '</td><td style="text-align:right">' + bytes(a.bytes) + '</td></tr>';
+      }).join('');
+      var foot = '<div class="mh-stn" style="margin-top:8px">' + (d.flows || 0) + ' connections from your devices to the internet right now; the busiest are shown. ' +
+        (d.geodb ? '' : d.geodb_busy ? 'Country lookup: building… ' : '<a href="#" data-act="conn" data-arg="geodb">Show countries</a> (downloads a 1 MB list once). ') +
+        '<a href="#" data-act="conn" data-arg="stop">Stop</a></div>';
+      return chips + (rows ? '<div style="overflow-x:auto"><table class="mh-tbl" style="width:100%;font-size:13px"><thead><tr>' + (C.sel ? '' : '<th>Device</th>') +
+        '<th>Website / address</th><th>Country</th><th>Type</th><th style="text-align:right">Data</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        : '<div class="mh-empty">No internet connections from ' + (C.sel ? esc(dn(C.sel)) : 'your devices') + ' right now.</div>') + foot;
+    },
+    connAct: function(arg){
+      var self = this, m = this.mh;
+      m.conn = m.conn || {};
+      if (arg === 'stop'){ clearTimeout(m.conn.timer); m.conn = { on: false }; this.set('conn', this.connHtml()); return; }
+      if (arg === 'geodb'){ rpcx('machome', 'prot_geodb').then(function(){ self.toast('Building the country lookup (about 15 seconds)…'); }); return; }
+      if (arg === 'start'){ m.conn = { on: true }; }
+      else if (arg === 'all'){ m.conn.sel = null; m.conn.data = null; }
+      else if (/^\d+\.\d+\.\d+\.\d+$/.test(arg || '')){ m.conn.sel = arg; m.conn.data = null; }
+      this.set('conn', this.connHtml());
+      clearTimeout(m.conn.timer); this.connPoll();
+    },
+    connPoll: function(){
+      var self = this, m = this.mh, C = m.conn; if (!C || !C.on || !m.alive) return;
+      if (document.hidden){ C.timer = setTimeout(function(){ self.connPoll(); }, 5000); return; }
+      rpc('machome', 'prot_conns', C.sel ? { src: C.sel } : {}).then(function(r){
+        if (!m.conn || !m.conn.on) return;
+        m.conn.data = r || { ok: false, err: 'no answer' };
+        if (r && r.ok && !m.conn.sel){
+          var by = {}; (r.list || []).forEach(function(a){ by[a.src] = (by[a.src] || 0) + (a.bytes || 0); });
+          m.conn.devs = Object.keys(by).sort(function(a, b){ return by[b] - by[a]; });
+        }
+        self.set('conn', self.connHtml());
+        m.conn.timer = setTimeout(function(){ self.connPoll(); }, 5000);
+      }).catch(function(){ if (m.conn && m.conn.on) m.conn.timer = setTimeout(function(){ self.connPoll(); }, 10000); });
     },
     /* 2.8.0 (owner, Thanksgiving 2026): guest Wi-Fi QR code. Guests point their phone camera at it to join. Built in
        the browser from GL's own Wi-Fi settings (wifi.get_config, fetched fresh when opened); nothing is stored or sent.

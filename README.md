@@ -31,6 +31,15 @@ System load, temperatures (°F or °C), internet status, live download/upload, W
 ### Network Health
 An internet grade, a router → modem → internet check that shows where a problem is, double-NAT and bridge-mode detection, jitter and lag spikes, what the line is good for right now (browsing, calls, gaming), a 24-hour history strip, uptime, and a likely cause for each outage. Plus temperature and traffic over the last 24 hours.
 
+### Protection (2.9.0)
+Optional firewall protection that runs on your main router (Settings → Protection). Each part has its own switch, and turning one off removes its rules completely.
+- **Block known-bad addresses:** free lists of malware servers, botnets and hijacked networks (Spamhaus DROP and FireHOL level 1), updated daily and blocked both ways. If a device on your network tries to reach one, you get an alert, which is a common sign of an infected device. An allow list handles rare mistakes.
+- **Block countries:** "Incoming only" (recommended) stops anyone in those countries from connecting to you; "Both ways" also stops your devices from reaching them. There are Recommended and Thorough presets. Before "Both ways" is saved, it shows which devices and VPN servers it would cut off, and afterwards it checks that DNS and the VPN still work.
+- **Hold new devices:** a device that has never been on your network gets no internet until you press Approve.
+- **See what was blocked:** the Security card shows connections and blocks over the last 24 hours, 7 days and 30 days, split into Inbound and Outbound, with 7-day trend bars and a "Most blocked this week" top 5. When a device tries a dangerous address, "See what happened" shows which device, where and when.
+- **Router watch:** alerts when SSH keys, the admin password, scheduled jobs, the startup script, services, user accounts or open ports change, when someone keeps typing the wrong password, when a device opens a port through UPnP, and when a device skips AdGuard by using its own or encrypted DNS. An optional switch sends that DNS back to AdGuard.
+- **Daily summary and a Security section in the weekly report.**
+
 ### VPN, VPN Health and Security
 - **VPN (WireGuard and OpenVPN):** every tunnel with on/off switches, a server picker and a 7-day reliability score.
 - **VPN Health:** a steady ping per tunnel, DNS and web checks through each tunnel, handshake status, drops vs. harmless ping-only blips, a 5-hour deep monitor and a VPN outage log.
@@ -47,10 +56,10 @@ An internet grade, a router → modem → internet check that shows where a prob
   It shows Not affected / Exposed / Signs of infection / Firmware update needed, offers a one-click fix where one is safe, and sends a Discord alert for new findings. Firmware upgrades are never automatic. How it works, and why the list is signed: [security/README.md](security/README.md).
 
 ### AdGuard, blocked ads and data use
-AdGuard Home status (on the router or a NAS), top blocked sites, which devices get the most ads blocked, and internet use for your billing month with a per-day chart and an optional data cap.
+AdGuard Home status (on the router or a NAS), top blocked sites and which devices get the most ads blocked (both in the AdGuard Home card), and internet use for your billing month with a per-day chart and an optional data cap. The DNS hub ("It's always DNS") shows how a lookup travels from your devices through AdGuard to the internet, for every tunnel.
 
-### Clients and top devices
-Everyone on the network with live speeds, new-device alerts, block/unblock, and the devices using the most data over 24 hours and 7 days.
+### Clients, top devices and connections
+Everyone on the network with live speeds, new-device alerts, block/unblock, and the devices using the most data over 24 hours and 7 days. The **Connections** card (2.9.0) shows which websites each device is talking to right now, the country and how much data; nothing is stored, and it only runs while you watch.
 
 ### Speed tests and history
 Ookla speed tests for the internet and each VPN tunnel (one tunnel or all of them), an ISP report card, a VPN/DNS leak test, 60 days of speed history and hardware sensors.
@@ -66,7 +75,8 @@ Point-and-click tools inspired by [phantasm22](https://github.com/phantasm22)'s 
 - **Guest Wi-Fi QR code (2.8.0):** in the Wi-Fi card, a code your visitors scan with their phone camera to join the guest Wi-Fi.
 - **Auto-heal:** restarts stuck VPN tunnels and services whose memory keeps growing, reconnects when a VPN server comes back, and (opt-in) restarts the cable modem as a last resort. Each repair can be switched off.
 - **Logs for support tickets:** an ISP outage and lag log and a VPN outage log, ready to copy or send to Discord.
-- **Phone view, DNS hub, scheduled NAS backups, light and dark themes.**
+- **Your own layout:** move, resize and hide any card (Settings → Layout → Edit). Saved per browser.
+- **Phone view, DNS hub, scheduled NAS backups, light and dark themes, color palettes and a live wallpaper.**
 
 Every feature is explained in [FEATURE GUIDE.txt](FEATURE%20GUIDE.txt). What changed in each version is in [CHANGELOG.txt](CHANGELOG.txt).
 
@@ -163,7 +173,7 @@ Your passwords and alert settings are stored on the router only, readable by the
 
 **Want new features early?** From 2.7.1, Control Center → **Router Home updates** → Update channel → **Beta** also offers test versions (marked *Pre-release* on the [Releases](../../releases) page). They're less tested, so please [report anything odd](#found-a-bug-or-an-issue). Switch back to **Stable** any time.
 
-Updates are signed: the Home tab only installs packages signed with the Router Home release key, so a tampered download is refused. **2.8.0 brings a new release key**: 2.8.0 itself is still signed with the previous key so every router can update to it, and the releases after it use only the new key. Please install 2.8.0 before the next version comes out. From 2.6.4 the router also checks once a day by itself and sends a Discord message when a new version is out (it never installs on its own).
+Updates are signed: the Home tab only installs packages signed with the Router Home release key, so a tampered download is refused. **From 2.9.0, releases are signed only with the new release key that 2.8.0 brought.** A router still on 2.7.x can't update to 2.9.0 from the Home tab: install 2.8.0 first, or run the installer once. From 2.6.4 the router also checks once a day by itself and sends a Discord message when a new version is out (it never installs on its own).
 
 ## Found a bug or an issue?
 
@@ -186,7 +196,9 @@ Report it to me on **[Discord](https://discord.com/users/861741061465571349)**. 
 
 ## Screenshots
 
-**Dashboard:** status bar, weather and the System card
+All taken with privacy mode on (the eye icon), which hides addresses, MACs and device names.
+
+**Dashboard:** status bar, weather, status chips and the System card
 
 ![Dashboard](screenshots/dashboard.png)
 
@@ -194,21 +206,49 @@ Report it to me on **[Discord](https://discord.com/users/861741061465571349)**. 
 
 ![Internet and Network Health](screenshots/internet-network-health.png)
 
-**Last 24 Hours, VPN and VPN Health**
+**VPN and VPN Health**
 
-![Last 24 Hours, VPN and VPN Health](screenshots/vpn-health.png)
+![VPN and VPN Health](screenshots/vpn-health.png)
 
-**Security, AdGuard Home, Ads Blocked by Device and Data This Month**
+**Security:** Protection (Inbound / Outbound, most blocked this week), Known vulnerabilities, Router watch and the checks
 
-![Security, AdGuard, Ads Blocked by Device and Data This Month](screenshots/security-adguard-data.png)
+![Security card](screenshots/security.png)
 
-**Clients, Top Devices and Speed Test**
+**AdGuard Home (with Ads Blocked by Device) and Last 24 Hours**
 
-![Clients, Top Devices and Speed Test](screenshots/clients-speed-test.png)
+![AdGuard Home and Last 24 Hours](screenshots/adguard-last-24-hours.png)
+
+**Data This Month, Clients and Top Devices by Data**
+
+![Data This Month, Clients and Top Devices](screenshots/data-clients-top-devices.png)
+
+**Connections:** what each device is talking to right now
+
+![Connections card](screenshots/connections.png)
+
+**Speed Test and VPN/DNS leak test**
+
+![Speed Test and Leak Test](screenshots/speed-test-leak-test.png)
 
 **Speed History, Sensors and Services**
 
 ![Speed History, Sensors and Services](screenshots/speed-history-sensors.png)
+
+**GL.inet Utilities Toolkit**
+
+![GL.inet Utilities Toolkit](screenshots/toolkit.png)
+
+**DNS hub:** "It's always DNS" shows how each lookup travels
+
+![DNS hub](screenshots/dns-hub.png)
+
+**Control Center**
+
+![Control Center](screenshots/control-center.png)
+
+**Settings**
+
+![Settings](screenshots/settings.png)
 
 **Access point mode**
 

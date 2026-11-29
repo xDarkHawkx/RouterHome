@@ -6,6 +6,137 @@ installer again and choose 1. Your settings (Discord webhook, weather ZIP, NAS b
 etc.) are kept either way.
 
 
+VERSION 2.9.0  (2026-11-29)
+-------------------------
+New since 2.8.0 (everything from the 2.9.0 betas):
+  - Protection (Settings → Protection), all optional, each with its own switch. Turning one
+    off removes its rules completely. It runs on your main router.
+  - Block known-bad addresses: free lists of malware servers, botnets and hijacked networks
+    (Spamhaus DROP and FireHOL level 1), updated daily, blocked both ways. If a device here
+    tries to reach one, you get an alert (a common sign of an infected device).
+  - Block countries: "Incoming only" (recommended) or "Both ways", with Recommended and
+    Thorough presets. "Both ways" first shows which devices and VPN servers it would cut off,
+    and afterwards checks that DNS and the VPN still work.
+  - Hold new devices until you approve them, and an optional daily summary.
+  - Security card, Protection panel: connections and blocks in the last 24 hours, Inbound /
+    Outbound tabs, 7-day trend bars, "Most blocked this week" top 5 lists, "See what
+    happened" when a device tries a dangerous address, "Which device?" for blocked
+    countries, and "Allow" for an address you trust.
+  - Security card, Router watch: alerts when SSH keys, the admin password, scheduled jobs,
+    the startup script, services, user accounts or open ports change ("That was me" clears
+    it), on repeated wrong passwords, on ports opened through UPnP, and when a device skips
+    AdGuard by using its own or encrypted DNS ("Dismiss" per device). Optional "Send DNS back
+    to AdGuard" in Settings → Protection → Watch the router.
+  - The Security card is wide, with Protection on the left and Known vulnerabilities, Router
+    watch and the checks on the right.
+  - New Connections card: which websites each device is talking to right now, the country and
+    how much data. Nothing is stored.
+  - Ads Blocked by Device is now part of the AdGuard Home card.
+  - The weekly report has a Security section; "What's new" pops up once after an update.
+  - New default card layout: Last 24 Hours sits after AdGuard Home, and AdGuard Home, Data
+    This Month, Clients and Top Devices are medium size. If you already changed your layout,
+    it stays exactly as it was (Settings → Layout → Reset picks up the new default).
+  - Page polish: one button and heading style, numbers with commas, calmer empty states,
+    passed security checks fold into one row.
+  - Updates are now signed only with the new release-signing key that 2.8.0 brought. Routers
+    still on 2.7.x need 2.8.0 first (or run the installer once).
+
+
+VERSION 2.9.0-beta.4  (2026-11-28, BETA: only for routers on the Beta update channel)
+-------------------------
+  - Security card, new "Router watch" panel (on by default; it only watches and changes nothing).
+  - Router watch, changes to the router: every 5 minutes it compares the SSH keys, admin
+    password (only a fingerprint), scheduled jobs, startup script, installed services, user
+    accounts and open ports with what it saw before, and alerts if one changes. "That was me"
+    clears it. Normal settings changes keep their own "Settings changed" alert; a firmware or
+    Router Home update starts fresh without alerts.
+  - Router watch, failed sign-ins: wrong passwords on the admin page and over SSH in the last
+    24 hours, with an alert after 3 wrong admin passwords from one address within 10 minutes.
+  - Router watch, UPnP: which ports devices opened to the internet by themselves, with an
+    alert for each new one ("UPnP is off" when it is).
+  - Router watch, devices skipping AdGuard: a device using its own DNS server, encrypted DNS
+    (DNS over TLS) or DNS over HTTPS to a well-known public service, so AdGuard's blocking
+    doesn't apply to it (one alert per device per week). "Dismiss" hides a device until it
+    does it again. Other GL.iNet routers and access points are left out (their own checks ask
+    public DNS servers on purpose).
+  - Settings > Protection > Watch the router: its switch, plus the optional "Send DNS back to
+    AdGuard" (other DNS servers are redirected to yours, encrypted DNS on port 853 is refused;
+    AdGuard then lists those lookups under the router; DNS over HTTPS can't be redirected).
+  - Blocking countries "Both ways": Save first shows which devices have connections open into
+    those countries right now (and warns if one is your DNS server) and whether a VPN server is
+    in one of them; press Save again to go ahead. Afterwards it checks that your DNS server
+    still answers and the VPN tunnels are connected, and offers Incoming only if not.
+  - The weekly report has a Security section: blocked connections and the top country, new
+    devices, router changes, failed sign-ins, UPnP ports and devices skipping AdGuard.
+  - A red "Router changed" chip at the top until you press "That was me".
+  - The Security card is wide (next to AdGuard Home) with two columns: Protection on the left;
+    Known vulnerabilities, Router watch and the checks on the right. On narrower screens the
+    two halves stack as before.
+
+VERSION 2.9.0-beta.3  (2026-11-28, BETA: only for routers on the Beta update channel)
+-------------------------
+  - Security card, Protection panel is cleaner: a summary at the top (connections in the last
+    24 hours, how many were blocked, and the blocked percentage), then Inbound / Outbound tabs.
+    Each tab shows that direction's blocks (24 h / 7 days / 30 days) and its "Most blocked" top 5
+    this week, for dangerous addresses (with their country) and blocked countries.
+  - Outbound tab > Blocked countries: "Which device?" shows which device tried which
+    country (totals per device, then each address), so you can tell what broke an app or game.
+  - "Allow" stops blocking an address you trust: on dangerous-address top 5 entries and in
+    both "See what happened" and "Which device?" (adds it to the allow list).
+  - 7-day trend bars (blocked per day) under the Inbound / Outbound tabs.
+  - Daily summary alert also names the most blocked country and address this week, and the
+    address your devices tried most.
+  - "What's new" pops up once after an update.
+  - A status chip (and the status line) warns when the block lists stop updating
+    (dangerous addresses: 2 days, countries: 9 days).
+  - Settings > Protection > Block countries: "Not sure what to block?" presets.
+    Recommended (5: Russia, China, North Korea, Iran, Belarus; sets incoming only) and
+    Thorough (23 frequent sources of scans and attacks). They fill the box; Save applies.
+  - Page polish: one button style and one section-heading style across cards, numbers with
+    commas everywhere (1,920), AdGuard's per-device bars are teal (red is kept for warnings),
+    passed security checks fold into one "10 checks passed" row (click Show), calmer empty
+    states, and the status line + chips at the top now include Protection (blocked in 24 h,
+    or red if a device tried a dangerous address; waiting new devices).
+
+VERSION 2.9.0-beta.2  (2026-11-27, BETA: only for routers on the Beta update channel)
+-------------------------
+  - Security card, Protection panel: "Most blocked this week" top 5 lists under each section,
+    split by direction: what your devices tried to reach, and what tried to reach you.
+    For countries (outgoing list only when blocking both ways) and dangerous addresses (with their country).
+  - Each block is now counted once, per address, so the numbers and the top 5 are exact.
+  - When a device here tries to reach a dangerous address, the panel turns red with a
+    "See what happened" button: which device, which address and country, what kind of
+    connection, how many times and when, with a link to the device. "Clear" turns the
+    warning off until the next attempt; earlier attempts stay under "Past blocked attempts".
+  - Ads Blocked by Device is now part of the AdGuard Home card (its own card is gone), and
+    the AdGuard Home card no longer has empty gaps: buttons sit together at the bottom and
+    Top blocked shows 5 sites.
+VERSION 2.9.0-beta.1  (2026-11-27, BETA: only for routers on the Beta update channel)
+-------------------------
+New: Protection (Settings → Protection). All optional, each with its own switch, and
+turning one off removes its rules completely. They run on your main router.
+  - Block known-bad addresses: free lists of malware servers, botnets and hijacked
+    networks (Spamhaus DROP and FireHOL level 1), updated daily and loaded into the
+    router's own firewall, both ways. If a device here tries to reach one, you get an
+    alert, a common sign of an infected device. Your own network's addresses are
+    never on the list, and an "Always allow" box handles rare mistakes.
+  - Block countries: pick countries (lists from ipdeny.com). "Incoming only"
+    (recommended) stops anyone there from connecting to you; "Both ways" also stops
+    your devices from reaching them.
+  - Hold new devices until you approve them: a device that has never been on your
+    network gets no internet until you press Approve on the "New device waiting"
+    banner. Devices already here count as approved. Guest Wi-Fi can be let through.
+  - Optional daily summary of how much was blocked.
+  - The Security card shows the protections that are on, at the bottom: how many bad
+    address ranges (and addresses) are on the list, which countries are blocked, and
+    how many connections were blocked in the last 24 hours, 7 days and 30 days, from
+    your devices and from the internet, incoming and outgoing.
+New: Connections card (above the Speed test). Press "Show live connections" to see
+which websites each device is talking to right now, the country and how much data.
+Pick a device to see only its connections. Anything on the known-bad list shows in
+red. Nothing is stored, and it only runs while you watch.
+
+
 VERSION 2.8.0  (2026-11-26)
 -------------------------
 New since 2.7.1:
