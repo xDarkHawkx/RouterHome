@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updated": "2026-11-24",
+  "version": 7,
+  "updated": "2026-12-04",
   "about": "Router Home known-vulnerability list (GL.iNet security notices turned into checks). Signed with the Router Home release key; routers ignore a copy whose signature doesn't match. Format: docs/VULN-CHECKER.md in the Router Home project.",
   "advisories": [
     {
@@ -9,11 +9,22 @@
       "published": "2026-11-20",
       "severity": "critical",
       "link": "https://www.gl-inet.com/en-gb/blogs/blog/glinet-security-notice-2026-11-20",
-      "summary": "An unauthorized party used a vulnerability in GL.iNet's cloud remote management services to install malicious software on some GL.iNet routers and KVM devices. GL has blocked that attack path, so devices can't be newly infected through it, but that doesn't remove malware from devices that were already infected. GL's sign of infection: a running process containing \"crond -i /tmp/.log\".",
+      "also_covers": ["https://www.gl-inet.com/en-gb/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"],
+      "summary": "An unauthorized party used a vulnerability in GoodCloud, GL.iNet's cloud remote management service, to send unauthorized commands to some connected GL.iNet routers and KVM devices, and malware was found on some of them. GL has blocked that attack path, so devices can't be newly infected through it, but that doesn't remove malware from devices that were already infected. An older malware (urandom_seed) was also found on some routers. GL's sign of infection: a running process containing \"crond -i /tmp/.log\". GL's update of 2026-12-04 adds a timeline (it reported the attack to US law enforcement and CISA) and more security firmware released on 2026-12-01.",
       "models": ["*"],
-      "fixed_in": { "mt5000": "4.9.1", "be9300": "4.10.2" },
-      "firmware_note": "Fixed in GL's stable security firmware of 2026-11-22: 4.9.1 for the Brume 3 (GL-MT5000) and 4.10.2 for the Flint 3 (GL-BE9300), per GL's release notes (\"fixes a vulnerability in the cloud platform's remote management\"; also kernel patches for CVE-2026-98432 and CVE-2026-99288). Other models: install GL's stable update from 2026-11-22 or later when the Upgrade page offers it, even if this check finds nothing.",
-      "indicators_note": "List v5 (2026-11-24): besides GL's own sign, traces published by independent researchers who examined affected routers (RemoteToHome-io/gl-security-incident-2026 on GitHub, plus the community triage script admonstrator/glinet-csa-2026-01). GL.iNet hasn't confirmed these. Traces in /tmp and the running programs disappear when the router restarts; the backdoor files survive restarts and firmware upgrades with Keep settings.",
+      "fixed_in": {
+        "mg1300": "4.11.2", "mt3000": "4.11.2", "mt6000": "4.11.2",
+        "e5800": "4.10.4",
+        "be3600": "4.10.3", "be9300": "4.10.3",
+        "be14000": "4.9.4",
+        "be6500": "4.9.2", "mt3600be": "4.9.2", "mt5000": "4.9.2",
+        "be10000": "4.8.8",
+        "ax1800": "4.8.5", "axt1800": "4.8.5", "sft1200": "4.8.5", "x3000": "4.8.5", "xe3000": "4.8.5",
+        "mt2500": "4.7.15", "mt2500a": "4.7.15", "x2000": "4.7.15",
+        "a1300": "4.5.24", "x300b": "4.5.24"
+      },
+      "firmware_note": "List v7 (2026-12-04): GL's minimum security versions from the 2026-11-20 notice (updated 2026-11-26). The Nov 24 firmware also removes the older urandom_seed malware, so the Brume 3 (GL-MT5000) now needs 4.9.2 and the Flint 3 (GL-BE9300) 4.10.3. GL says to install the latest stable firmware for your exact model, not just the minimum. On 2026-12-01 GL released more security firmware for 10 router models (not named) to close a suspected way in for the older malware: install any update the Upgrade page offers. Models missing here (older ones such as the GL-AR300M, GL-AR750 or GL-E750) are in GL's notice.",
+      "indicators_note": "List v5 (2026-11-24): besides GL's own sign, traces published by independent researchers who examined affected routers (RemoteToHome-io/gl-security-incident-2026 on GitHub, plus the community triage script admonstrator/glinet-csa-2026-01). GL.iNet hasn't confirmed these. Traces in /tmp and the running programs disappear when the router restarts; the backdoor files survive restarts and firmware upgrades with Keep settings. List v7 (2026-12-04): GL says its own repair work connected routers to 170.39.226.219 (ports 5088, 30000-46005, 50000, 50001) between 2026-11-20 19:13 and 2026-11-21 12:57 UTC. Old logs from that window may be GL's repair; a connection to that address today is still treated as a sign of the attack.",
       "sources": ["https://github.com/RemoteToHome-io/gl-security-incident-2026", "https://github.com/admonstrator/glinet-csa-2026-01"],
       "indicators": [
         { "type": "process", "match": "crond -i /tmp/.log", "label": "The malware process \"crond -i /tmp/.log\" is running (GL's sign of infection)" },
