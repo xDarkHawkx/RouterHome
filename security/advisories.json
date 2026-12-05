@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "updated": "2026-12-04",
+  "version": 8,
+  "updated": "2026-12-05",
   "about": "Router Home known-vulnerability list (GL.iNet security notices turned into checks). Signed with the Router Home release key; routers ignore a copy whose signature doesn't match. Format: docs/VULN-CHECKER.md in the Router Home project.",
   "advisories": [
     {
@@ -82,6 +82,27 @@
         "exposed": "One of the services from GL's Nov 24 advisories is on, and this router's firmware doesn't have GL's fix yet. Install the update from the Upgrade page as soon as it's offered. Until then, turn off what you don't use: NAS sharing in GL's Applications > Network Storage page, the remote terminal in GoodCloud, AstroWarp in its own page.",
         "update": "This router's firmware is older than GL's fix. Install the update from the Upgrade page (use the Home tab's firmware checklist first; Router Home survives with Keep settings). Until then, if you don't use them, turn off NAS sharing (GL's Applications > Network Storage page) and GoodCloud's remote terminal.",
         "ok": "This router's firmware has GL's fix, or GL hasn't confirmed a fixed version for this model yet. If GL's Upgrade page offers an update dated 2026-11-24 or later, install it; until then, turn off NAS sharing and GoodCloud's remote terminal if you don't use them."
+      }
+    },
+    {
+      "id": "RH-2026-12-05",
+      "title": "GoodCloud's remote terminal (rtty) is running while GoodCloud is turned off",
+      "published": "2026-12-05",
+      "severity": "high",
+      "summary": "A Router Home check, not a GL.iNet notice. rtty is the remote terminal that GoodCloud uses to give SSH and web access from the cloud. Users reported that turning GoodCloud off (or running the community clean-up commands) doesn't always stop rtty, and rtty was one of the attack paths in GL's 2026-11-20 incident. When GoodCloud is off, rtty has no reason to run.",
+      "models": ["*"],
+      "indicators": [],
+      "exposures_note": "List v8 (2026-12-05): type 'all' needs Router Home 2.9.3+; older versions skip it.",
+      "exposures": [
+        { "type": "all", "of": [
+            { "type": "running", "match": "/usr/sbin/rtty" },
+            { "type": "setting", "key": "gl-cloud.@cloud[0].enable", "equals": "1", "not": true }
+          ], "label": "GoodCloud's remote terminal (rtty) is running, but GoodCloud is turned off" }
+      ],
+      "fixes": {},
+      "advice": {
+        "exposed": "rtty is running even though GoodCloud is off. If you didn't start it yourself, restart the router: with GoodCloud off, nothing should start it again. If it's running again after the restart, treat the router as possibly hacked and reinstall GL's latest firmware with \"Keep settings\" turned off. In GoodCloud's settings you can also turn off remote SSH and remote web access.",
+        "ok": "rtty isn't running while GoodCloud is off (or GoodCloud is on and in use, where rtty is normal)."
       }
     }
   ]

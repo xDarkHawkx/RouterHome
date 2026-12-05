@@ -302,7 +302,9 @@ SECURITY
          "was attacked". It can also warn about a risky service only while your
          firmware doesn't have GL's fix yet (used for the November 24 advisories: NAS
          sharing, the remote terminal, AstroWarp); once the fix is installed, the
-         warning goes away by itself.
+         warning goes away by itself. From 2.9.3 one check can combine conditions,
+         for example: GoodCloud's remote terminal (rtty) is running while GoodCloud is
+         turned off.
          The list is signed with the Router Home release key (the same one updates use);
          the router ignores a copy whose signature doesn't match. A copy ships built in.
       2. The National Vulnerability Database (NVD): published vulnerabilities (CVEs)

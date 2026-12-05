@@ -322,6 +322,19 @@ function V.test(c)
         d.type = c.type == "running" and "process" or "uci"
         return V.test(d)
     end
+    -- 2.9.3 (list v8): "all" = every condition in "of" is true; "not": true on a condition flips it
+    -- (e.g. rtty running AND GoodCloud not turned on). Older versions skip the unknown type: no false alarms.
+    -- Nesting isn't allowed; any condition that can't be checked makes the whole thing "can't check".
+    if c.type == "all" then
+        if type(c.of) ~= "table" or #c.of == 0 then return nil end
+        for _, s in ipairs(c.of) do
+            if type(s) ~= "table" or s.type == "all" then return nil end
+            local h = V.test(s); if h == nil then return nil end
+            if s["not"] == true then h = not h end
+            if not h then return false end
+        end
+        return true
+    end
     if c.type == "process" then
         local m = tostring(c.match or ""); if #m < 3 then return nil end
         for _, p in ipairs(processes()) do if p.cmd:find(m, 1, true) and p.pid ~= tonumber(trim(readf("/proc/self/stat") or ""):match("^%d+")) then return true end end

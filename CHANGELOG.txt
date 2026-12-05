@@ -6,6 +6,18 @@ installer again and choose 1. Your settings (Discord webhook, weather ZIP, NAS b
 etc.) are kept either way.
 
 
+VERSION 2.9.3  (2026-12-05)
+-------------------------
+  - Known vulnerabilities warns if GoodCloud's remote terminal (rtty) is running while
+    GoodCloud is turned off. Users reported that turning GoodCloud off doesn't always stop
+    rtty, and rtty was one of the ways in during GL's November 2026 incident.
+  - The security list can now combine conditions in one check ("this is running AND that
+    is off"). Older versions skip these checks instead of giving false alarms.
+  - Built-in security list v8: GL's minimum security firmware versions from the GoodCloud
+    notice (for example 4.9.2 for the Brume 3 and 4.10.3 for the Flint 3), and GL's
+    December 4 update to that notice no longer shows up as a new notice.
+
+
 VERSION 2.9.2  (2026-11-29)
 -------------------------
   - Sign-in alerts name the device ("Admin page sign-in from DESKTOP-PC (192.168.8.120)"), and
