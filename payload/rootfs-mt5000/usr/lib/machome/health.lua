@@ -560,9 +560,32 @@ local function ap_uplink(now)
     end
 end
 
+-- 2.9.4: GL starts gl_dpi from a network hotplug script every time the LAN or guest network comes up (so at every
+-- boot), whether or not any DPI feature is on, so disabling the service alone doesn't keep it off. While gl_dpi is on
+-- the turned-off list, a guard line at the top of that script lets it start only when one of GL's DPI features is on
+-- (app QoS, traffic statistics, content protection). Re-applied after firmware upgrades, which restore GL's file.
+-- hotplug-call runs each script in its own subshell, so "exit 0" only ends this one script (checked before writing).
+local DPI_HOOK = "/etc/hotplug.d/iface/98-gl-dpi"
+local DPI_GUARD = '[ "$(uci -q get gl_dpi_qos.qos.prio_enable)" = 1 ] || [ "$(uci -q get gl_dpi_flow_statistics.global.enable)" = 1 ] || [ "$(uci -q get gl_dpi_content_protection.content_protection.enabled)" = 1 ] || exit 0'
+local function dpi_guard(list)
+    if not (" " .. tostring(list or ""):gsub("%s+", " ") .. " "):find(" gl_dpi ", 1, true) then return false end
+    local s = readf(DPI_HOOK); if not s or s:find("only start GL DPI", 1, true) then return false end
+    if not (readf("/sbin/hotplug-call") or ""):find("do (", 1, true) then return false end
+    local tmp = "/etc/hotplug.d/iface/.98-gl-dpi.mh"            -- hidden name: hotplug-call's "*" never runs it
+    local f = io.open(tmp, "w"); if not f then return false end
+    f:write("#!/bin/sh\n# Router Home: only start GL DPI when one of its features is on (QoS, traffic statistics, content protection)\n",
+        DPI_GUARD, "\n", (s:gsub("^#![^\n]*\n", ""))); f:close()
+    if os.execute("sh -n " .. tmp .. " 2>/dev/null") ~= 0 then os.remove(tmp); return false end
+    os.execute("chmod 775 " .. tmp); os.rename(tmp, DPI_HOOK)
+    os.execute("logger -t machome 'gl_dpi: GL start script now only starts DPI when a DPI feature is on (gl_dpi is on the turned-off list)'")
+    return true
+end
+H.dpi_guard = dpi_guard
+
 -- 3. Services on the owner's turned-off list that are RUNNING again (alert only; nothing is stopped automatically)
 local function svc_drift(now)
     local list = readf(EDIR .. "/optimized"); if not list then return end
+    pcall(dpi_guard, list)
     local ok, svc = pcall(cjson.decode, sh("ubus call service list")); if not ok or type(svc) ~= "table" then svc = {} end
     st.drift = st.drift or {}; local changed = false
     for name in list:gmatch("[%w%._%-]+") do
@@ -582,7 +605,8 @@ local function svc_drift(now)
                 alert("health", "🔧 Turned a service off again", "'" .. name .. "' was running again even though it's on this router's turned-off list (usually after a firmware update). Auto-heal stopped and disabled it again.", "orange")
             else
                 alert("health", "⚠️ A service you turned off is running again", "'" .. name .. "' is running even though it's on this router's turned-off list. A firmware update or another GL feature probably started it." ..
-                    (recent and " Auto-heal already turned it off within the last hour and something started it again, so it was left running. Check what uses it." or " Nothing was changed automatically."), "orange")
+                    (recent and " Auto-heal already turned it off within the last hour and something started it again, so it was left running. Check what uses it." or " Nothing was changed automatically.") ..
+                    (name == "gl_dpi" and (readf(DPI_HOOK) or ""):find("only start GL DPI", 1, true) and " Router Home has stopped GL's start script from turning it on again, so after the next restart it stays off (Auto-heal's “Turn a service off again” switch stops it straight away)." or ""), "orange")
             end
         elseif not running and st.drift[name] then st.drift[name] = nil; changed = true end
     end
@@ -715,17 +739,67 @@ local function leak_collect(now)                     -- every minute: pick up th
     elseif now - heal.lt_pending > 300 then heal.lt_pending = nil end
 end
 
+-- 2.9.4: the kernel's crash record. Linux keeps it across the restart in /sys/fs/pstore; on GL firmware the boot
+-- script gl_crash_log (START=99) moves it into GL's own flash "log" partition, empties pstore and writes the whole
+-- partition out as /tmp/log/crash_log on EVERY boot (an old crash too). So a record only counts as THIS restart's
+-- when it differs from the one already seen (md5 in /etc/machome/crash_seen, written only when it changes). The
+-- very first check after installing only learns (it can't tell an old record from a new one).
+local CRASH_SEEN = EDIR .. "/crash_seen"
+local function crash_info()
+    local src
+    if sh("ls /sys/fs/pstore 2>/dev/null"):find("dmesg", 1, true) then src = "/sys/fs/pstore/dmesg-*"
+    elseif exists("/tmp/log/crash_log") then src = "/tmp/log/crash_log" end
+    if not src then return nil end
+    local sum = trim(sh("cat " .. src .. " | md5sum")):match("^(%x+)")
+    if not sum then return nil end
+    local seen = readf(CRASH_SEEN)
+    if seen and trim(seen) == sum then return nil end
+    writef(CRASH_SEEN, sum .. "\n")
+    if not seen then return nil end
+    local t = sh("cat " .. src)
+    local l = t:lower()
+    local secs = 0; for s in t:gmatch("%[%s*(%d+)%.%d+%]") do local n = tonumber(s); if n and n > secs then secs = n end end
+    local after = secs > 0 and (" after " .. (secs >= 172800 and string.format("%.1f days", secs / 86400) or fmtdur(secs)) .. " running") or ""
+    local panic = t:match("Kernel panic %- not syncing: ([^\r\n<]+)")
+    if l:find("out of memory", 1, true) or l:find("oom-killer", 1, true) then
+        return "🧠 Router crashed: out of memory", "The router ran out of memory" .. after .. " and restarted itself (Linux's out-of-memory killer, then a forced restart). This was not a power problem. " ..
+            "No single program is named here: when memory is used up by the system itself (often a firmware or driver bug that slowly leaks memory), it can take days to build up. If it happens again, a GL firmware update or turning off a feature you don't use may help."
+    elseif l:find("critical temperature", 1, true) or l:find("thermal shutdown", 1, true) or l:find("overheat", 1, true) then
+        return "🔥 Router crashed: overheated", "The router got too hot" .. after .. " and shut itself down. Give it more space or airflow, keep it out of the sun and away from other hot devices."
+    elseif panic then
+        return "💥 Router crashed", "The router's system crashed" .. after .. " and restarted itself (kernel panic: " .. trim(panic):sub(1, 80) .. "). This was not a power problem. If it happens again, check for a GL firmware update."
+    elseif l:find("watchdog", 1, true) then
+        return "🧊 Router froze", "The router stopped responding" .. after .. " and its watchdog restarted it. This was not a power problem. If it happens again, check for a GL firmware update."
+    end
+    return "💥 Router crashed", "The router restarted itself after a crash" .. after .. ". This was not a power problem."
+end
+
 -- 6. Unexpected restart: the init script writes /etc/machome/clean_shutdown when the Home tab service stops
 --    (normal reboot, restart from the admin page, our own auto-reboot). Checked once per sampler start and always
 --    removed, so a later power cut can't hide behind an old marker. Only alerts when the ROUTER just booted.
+--    2.9.4: waits until 2.5 min after boot (GL writes its crash record late in the boot) and says what the crash
+--    record shows instead of guessing "power cut".
 local function restart_check(now)
-    if heal.boot_checked then return end; heal.boot_checked = true
+    if heal.boot_checked then return end
+    local up = uptime(); if up < 150 then return end
+    heal.boot_checked = true
     local mk = EDIR .. "/clean_shutdown"
     local clean = exists(mk); os.remove(mk)
-    local up = uptime(); if up > 900 then return end            -- just the service restarting, not a boot
+    local ok, title, why = pcall(crash_info)                    -- always run: it also records the crash record as seen
+    if not ok then title = nil end
+    if up > 900 then return end                                  -- just the service restarting, not a boot
     if clean or exists(PENDING) then return end                  -- normal shutdown / our own auto-reboot (reported separately)
+    local at = "It happened at about " .. os.date("%I:%M %p", now - up) .. "."
+    if title then
+        alert("health", title, why .. " " .. at .. " Crash record: /tmp/log/crash_log on the router.", "red")
+        return
+    end
+    local can_tell = exists("/etc/init.d/gl_crash_log") or exists("/sys/fs/pstore")
     alert("health", "⚡ Router restarted unexpectedly",
-        "The router started up at " .. os.date("%I:%M %p", now - up) .. " without shutting down normally first. Usually a power cut or the power cable being unplugged, less often a crash. (If you just updated the firmware, you can ignore this.) If it keeps happening, check the power supply or add a small UPS.", "orange")
+        "The router started up at " .. os.date("%I:%M %p", now - up) .. " without shutting down normally first. " ..
+        (can_tell and "No crash was recorded, so it was most likely a power cut or the power cable being unplugged."
+                   or "Usually a power cut or the power cable being unplugged, less often a crash.") ..
+        " (If you just updated the firmware, you can ignore this.) If it keeps happening, check the power supply or add a small UPS.", "orange")
 end
 
 -- ---------------------------------------------------------------- Tailscale on an access point

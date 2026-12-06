@@ -404,7 +404,8 @@ PROTECTION  (Settings > Protection, 2.9.0; main router only, all optional)
     and offers Incoming only if not. Optional alert each time a device here is blocked.
   - Watch the router (on unless switched off; only watches): alerts when SSH keys, the
     admin password, scheduled jobs, the startup script, services, user accounts or open
-    ports change (checked every 5 minutes; "That was me" in the Security card clears it;
+    ports change (checked every 5 minutes; a new port must still be open at the next
+    check, so short-lived startup ports don't alert; "That was me" in the Security card clears it;
     firmware and Router Home updates start fresh), after 3 wrong admin passwords from one
     address within 10 minutes, when a device opens a port through UPnP, and when a
     device skips AdGuard (its own DNS server, encrypted DNS, or DNS over HTTPS to a
@@ -858,7 +859,10 @@ OTHER SELF-CARE
                          get a message instead (switch: "Restart Tailscale..."). It
                          waits while the internet itself is down.
   Unexpected restart     One message if the router started without shutting down
-                         normally (usually a power cut, sometimes a crash).
+                         normally. From 2.9.4 it reads the router's crash record and
+                         says what happened (ran out of memory, overheated, a system
+                         crash or a freeze, and after how long). No crash recorded =
+                         most likely a power cut or a pulled power cable.
   Backup restore check   After every NAS backup: the newest copy is downloaded back
                          into memory, checked to be complete and to contain the
                          router's settings, then deleted. Never changes the NAS.
@@ -872,6 +876,9 @@ OTHER SELF-CARE
                          (e.g. after a firmware update), you get one message. With the
                          opt-in switch "Turn a service off again" it's stopped and
                          disabled again instead (left running if it comes straight back).
+                         GL's DPI (gl_dpi) is started by a GL network script whenever
+                         the network comes up; while it's on the list, Router Home lets
+                         that script start it only when a GL DPI feature is on.
   NAS backup retry       A backup that failed because the NAS was asleep, rebooting or
                          busy is retried after 1 hour, then 6 hours. Not when the NAS is
                          full or the password/folder is wrong (you're told what to fix).

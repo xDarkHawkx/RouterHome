@@ -808,7 +808,10 @@ end
 local function guard_ver() return trim(readf("/etc/glversion") or "") .. "|" .. trim(sh("date -r /usr/lib/machome/protect.lua +%s")) end
 local function setdiff(a, b) local B, out = {}, {}; for _, x in ipairs(type(b) == "table" and b or {}) do B[x] = true end; for _, x in ipairs(type(a) == "table" and a or {}) do if not B[x] then out[#out + 1] = x end end; return out end
 local function portmap(list) local t = {}; for _, x in ipairs(type(list) == "table" and list or {}) do local p, n = tostring(x):match("^(%d+)/(.*)$"); if p then t[p] = n end end; return t end
-local function guard_changes(old, cur)
+-- pend (2.9.4) = new ports already seen at the previous check: a new port only counts once it's still open 5 minutes
+-- later, so programs that open a port for a moment at boot (GL's file sharing gl_nas_sys on 6000-6002, with no USB
+-- drive) don't alert. Returns the changes + the set of new ports seen now.
+local function guard_changes(old, cur, pend)
     local ch = {}
     local function add(id, title, detail, sev) ch[#ch + 1] = { id = id, title = title, detail = detail, sev = sev or "orange" } end
     if old.keys ~= cur.keys then add("keys", "SSH keys changed", "The keys that can sign in to the router over SSH changed (now " .. cur.nkeys .. " key" .. (cur.nkeys == 1 and "" or "s") .. ", before " .. tostring(old.nkeys or "?") .. ").", "red") end
@@ -817,10 +820,12 @@ local function guard_changes(old, cur)
     if old.cron ~= cur.cron then add("cron", "Scheduled jobs changed", "The router's scheduled jobs (crontab) changed.") end
     if old.rc ~= cur.rc then add("rc", "Startup script changed", "The router's startup script (/etc/rc.local) changed.") end
     local ns = setdiff(cur.svc, old.svc); if #ns > 0 then add("svc", "New service installed", "New service" .. (#ns > 1 and "s" or "") .. " on the router: " .. table.concat(ns, ", ") .. ".") end
-    local op, np = portmap(old.ports), {}
-    for p, n in pairs(portmap(cur.ports)) do if not op[p] then np[#np + 1] = p .. (n ~= "?" and (" (" .. n .. ")") or "") end end
-    if #np > 0 then table.sort(np); add("ports", "New open port", "The router started listening on port" .. (#np > 1 and "s " or " ") .. table.concat(np, ", ") .. ".") end
-    return ch
+    local op, np, seen = portmap(old.ports), {}, {}
+    for p, n in pairs(portmap(cur.ports)) do
+        if not op[p] then seen[p] = true; if not pend or pend[p] then np[#np + 1] = p .. (n ~= "?" and (" (" .. n .. ")") or "") end end
+    end
+    if #np > 0 then table.sort(np); add("ports", "New open port", "The router started listening on port" .. (#np > 1 and "s " or " ") .. table.concat(np, ", ") .. " (still open 5 minutes later).") end
+    return ch, seen
 end
 
 -- 2 failed sign-ins since the last check: { t, ip, w = "web" | "ssh" }
@@ -962,7 +967,15 @@ function P.guard_tick(now, hooks)
             B.fp = cur; B.ver = ver; B.changes = type(B.changes) == "table" and B.changes or {}
             os.execute("mkdir -p " .. EDIR); writef(GUARD, cjson.encode(B))
         else
-            local ch = guard_changes(B.fp, cur)
+            local pend = type(g.pport) == "table" and g.pport or {}
+            local ch, seen = guard_changes(B.fp, cur, pend)
+            -- new ports not confirmed yet stay out of the saved baseline, so the next check still sees them as new
+            local unconf = {}; for p in pairs(seen) do if not pend[p] then unconf[p] = true end end
+            g.pport = seen
+            if next(unconf) then
+                local keep = {}; for _, x in ipairs(cur.ports) do if not unconf[tostring(x):match("^(%d+)/")] then keep[#keep + 1] = x end end
+                cur.ports = keep
+            end
             if #ch > 0 then
                 B.changes = type(B.changes) == "table" and B.changes or {}
                 for _, x in ipairs(ch) do

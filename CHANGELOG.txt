@@ -6,6 +6,21 @@ installer again and choose 1. Your settings (Discord webhook, weather ZIP, NAS b
 etc.) are kept either way.
 
 
+VERSION 2.9.4  (2026-12-06)
+-------------------------
+  - After a crash, the "restarted unexpectedly" alert says what happened instead of guessing
+    a power cut: ran out of memory, overheated, a system crash or a freeze, and how long the
+    router had been running. It reads the crash record the router keeps across a restart (on
+    GL firmware GL moves it to /tmp/log/crash_log). An old crash is never reported twice.
+  - Router watch: a new open port only alerts if it's still open 5 minutes later. GL's file
+    sharing opens ports 6000-6002 for a moment at every startup when no USB drive is plugged
+    in, which caused a false "New open port" alert after each restart.
+  - If GL's DPI (gl_dpi) is on your turned-off list, it now stays off: GL starts it from a
+    network script every time the network comes up, so switching the service off wasn't
+    enough. Router Home makes that script start it only when one of GL's DPI features is on,
+    and puts this back after firmware upgrades.
+
+
 VERSION 2.9.3  (2026-12-05)
 -------------------------
   - Known vulnerabilities warns if GoodCloud's remote terminal (rtty) is running while
